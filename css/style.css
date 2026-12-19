@@ -238,11 +238,13 @@ code, pre, .font-mono {
   color: #0A6ED1;
 }
 
-/* Scroll Reveal */
+/* Scroll Reveal (progressive enhancement: visible by default unless JS activates .reveal-pending) */
 .reveal {
+  transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.54s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.reveal-pending {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 16px, 0);
 }
 .reveal.is-revealed {
   opacity: 1;

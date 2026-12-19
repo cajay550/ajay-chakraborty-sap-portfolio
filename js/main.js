@@ -1145,16 +1145,51 @@ function initRevealAndCounters() {
     return;
   }
 
+  const revealElement = (el) => {
+    el.classList.remove('reveal-pending');
+    el.classList.add('is-revealed');
+    el.querySelectorAll('.metric-bar-fill[data-width]').forEach(fillBar);
+  };
+
+  // Only hide elements that are currently below the fold so visible content never disappears
+  const pending = [];
+  reveals.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= window.innerHeight + 60) {
+      revealElement(el);
+    } else {
+      el.classList.add('reveal-pending');
+      pending.push(el);
+    }
+  });
+
+  if (!pending.length) return;
+
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-revealed');
-      entry.target.querySelectorAll('.metric-bar-fill[data-width]').forEach(fillBar);
+      revealElement(entry.target);
       obs.unobserve(entry.target);
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
 
-  reveals.forEach(el => observer.observe(el));
+  pending.forEach(el => observer.observe(el));
+
+  // Safety sweep on scroll/hash-jump so tall sections can never stay hidden
+  const sweepVisible = () => {
+    for (let i = pending.length - 1; i >= 0; i--) {
+      const el = pending[i];
+      if (el.getBoundingClientRect().top <= window.innerHeight + 120) {
+        revealElement(el);
+        observer.unobserve(el);
+        pending.splice(i, 1);
+      }
+    }
+    if (!pending.length) {
+      window.removeEventListener('scroll', sweepVisible);
+    }
+  };
+  window.addEventListener('scroll', sweepVisible, { passive: true });
 }
 
 // Initiative Modal Engine (smooth enter, exit, and content transitions)
