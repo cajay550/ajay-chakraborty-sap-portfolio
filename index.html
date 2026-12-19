@@ -10,10 +10,13 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
+  <!-- Reading Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Navbar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
         <img src="assets/images/ac-logo.svg" alt="AC Logo" class="w-9 h-9 rounded-lg shadow-sm" />
         <div>
           <div class="text-sm font-extrabold text-[#0B192C] leading-tight">Ajay Chakraborty</div>
@@ -21,49 +24,119 @@
         </div>
       </a>
       <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
-        <a href="index.html" class="text-[#0A6ED1]">Portfolio</a>
-        <a href="#capabilities" class="hover:text-[#0A6ED1] transition">Capabilities</a>
-        <a href="#case-study" class="hover:text-[#0A6ED1] transition">MDG Case Study</a>
-        <a href="#initiatives" class="hover:text-[#0A6ED1] transition">Initiatives</a>
-        <a href="about.html" class="hover:text-[#0A6ED1] transition">About</a>
+        <a href="#top" data-nav="top" class="nav-link is-active hover:text-[#0A6ED1] transition">Portfolio</a>
+        <a href="#capabilities" data-nav="capabilities" class="nav-link hover:text-[#0A6ED1] transition">Capabilities</a>
+        <a href="#case-study" data-nav="case-study" class="nav-link hover:text-[#0A6ED1] transition">MDG Case Study</a>
+        <a href="#initiatives" data-nav="initiatives" class="nav-link hover:text-[#0A6ED1] transition">Initiatives</a>
+        <a href="about.html" class="nav-link hover:text-[#0A6ED1] transition">About</a>
       </nav>
-      <a href="about.html#contact" class="px-4 py-2 rounded-lg bg-[#0A6ED1] hover:bg-[#085CAF] text-white text-xs sm:text-sm font-semibold shadow-sm transition">
-        Contact Me
-      </a>
+      <div class="flex items-center gap-2">
+        <a href="about.html#contact" class="px-4 py-2 rounded-lg bg-[#0A6ED1] hover:bg-[#085CAF] text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          Contact Me
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-700 flex items-center justify-center hover:bg-slate-50 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Collapsible Navigation -->
+    <div id="mobile-menu" class="mobile-menu md:hidden bg-white border-t border-slate-100">
+      <div>
+        <nav class="px-4 py-3 flex flex-col gap-1 text-sm font-semibold text-slate-700">
+          <a href="#top" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-[#0A6ED1] transition">Portfolio</a>
+          <a href="#capabilities" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-[#0A6ED1] transition">Capabilities</a>
+          <a href="#case-study" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-[#0A6ED1] transition">MDG Case Study</a>
+          <a href="#initiatives" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-[#0A6ED1] transition">Initiatives</a>
+          <a href="about.html" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-[#0A6ED1] transition">About</a>
+        </nav>
+      </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="bg-[#0B192C] text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-sky-300 mb-5">
-          <span>Cognizant</span> • <span>Accenture</span> • <span>Independent SAP Consultant</span>
+  <section id="top" class="hero-surface text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-sky-300 mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+            <span>Cognizant</span> • <span>Accenture</span> • <span>Independent SAP Consultant</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            ERP &amp; CRM Solutions Specialist<br />
+            <span class="text-sky-400">Specializing in SAP S/4HANA &amp; MDG</span>
+          </h1>
+          <p class="mt-5 text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            3.5+ years of full-time enterprise consulting and 2+ years of independent advisory bridging business requirements, master data governance, CRM-to-ERP integration, and end-to-end UAT delivery.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#case-study" class="px-5 py-3 rounded-lg bg-[#0A6ED1] hover:bg-[#085CAF] text-white text-sm font-semibold shadow-lg shadow-blue-950/40 transition inline-flex items-center gap-2">
+              <span>Explore S/4HANA MDG Blueprint</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#initiatives" class="px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 transition">
+              View 4 Interactive Initiatives
+            </a>
+            <a href="assets/docs/S4HANA_MDG_Blueprint_Summary.md" download class="px-5 py-3 rounded-lg bg-transparent hover:bg-white/10 text-sky-300 text-sm font-semibold border border-sky-400/40 transition">
+              Download Blueprint Brief
+            </a>
+          </div>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-          ERP &amp; CRM Solutions Specialist<br />
-          <span class="text-sky-400">Specializing in SAP S/4HANA &amp; MDG</span>
-        </h1>
-        <p class="mt-5 text-slate-300 text-base sm:text-lg leading-relaxed">
-          3.5+ years of full-time enterprise consulting and 2+ years of independent advisory bridging business requirements, master data governance, CRM-to-ERP integration, and end-to-end UAT delivery.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#case-study" class="px-5 py-3 rounded-lg bg-[#0A6ED1] hover:bg-[#085CAF] text-white text-sm font-semibold shadow transition">
-            Explore S/4HANA MDG Blueprint
-          </a>
-          <a href="#initiatives" class="px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 transition">
-            View 4 Interactive Initiatives
-          </a>
-          <a href="assets/docs/S4HANA_MDG_Blueprint_Summary.md" download class="px-5 py-3 rounded-lg bg-transparent hover:bg-white/10 text-sky-300 text-sm font-semibold border border-sky-400/40 transition">
-            Download Blueprint Brief
-          </a>
+
+        <!-- Live Interactive MDG Blueprint Preview Panel -->
+        <div class="lg:col-span-5">
+          <div class="bg-slate-900/75 backdrop-blur-md border border-white/15 rounded-2xl p-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-sky-400">Flagship Blueprint Live Explorer</div>
+                <div class="text-sm font-bold text-white mt-0.5">S/4HANA MDG Hub Architecture</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mb-4 text-xs">
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                <div class="text-slate-400 text-[10px] uppercase font-bold">Consolidation</div>
+                <div class="text-white font-extrabold text-lg mt-0.5">3 → 1 ERP</div>
+                <div class="text-[11px] text-sky-300">Unified BP &amp; Material</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+                <div class="text-slate-400 text-[10px] uppercase font-bold">Dedup Threshold</div>
+                <div class="text-white font-extrabold text-lg mt-0.5">&ge; 85% Match</div>
+                <div class="text-[11px] text-emerald-300">BRF+ Fuzzy Logic</div>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <a href="#cs-workflow" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition group">
+                <div>
+                  <div class="font-bold text-white">Interactive Governance Workflow</div>
+                  <div class="text-[11px] text-slate-400">Click steps or auto-play As-Is vs. To-Be</div>
+                </div>
+                <span class="text-sky-400 font-bold group-hover:translate-x-1 transition-transform">→</span>
+              </a>
+              <a href="#cs-sandbox" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition group">
+                <div>
+                  <div class="font-bold text-white">BRF+ Deduplication Sandbox</div>
+                  <div class="text-[11px] text-slate-400">Test duplicate GSTIN &amp; fuzzy name checks</div>
+                </div>
+                <span class="text-sky-400 font-bold group-hover:translate-x-1 transition-transform">→</span>
+              </a>
+              <a href="#cs-uat" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition group">
+                <div>
+                  <div class="font-bold text-white">UAT Pack &amp; Cutover Checklist</div>
+                  <div class="text-[11px] text-slate-400">5 test scripts &amp; live readiness tracker</div>
+                </div>
+                <span class="text-sky-400 font-bold group-hover:translate-x-1 transition-transform">→</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- KPI Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14 pt-8 border-t border-white/10">
+      <!-- KPI Strip with Animated Counters -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12 pt-8 border-t border-white/10">
         <div>
-          <div class="text-2xl sm:text-3xl font-extrabold text-white">5.5+ Yrs</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-white"><span class="counter" data-target="5.5" data-decimals="1">5.5</span>+ Yrs</div>
           <div class="text-xs text-slate-400 mt-1">Enterprise SAP &amp; Consulting</div>
         </div>
         <div>
@@ -71,7 +144,7 @@
           <div class="text-xs text-slate-400 mt-1">BP, Material, FI, P2P &amp; O2C</div>
         </div>
         <div>
-          <div class="text-2xl sm:text-3xl font-extrabold text-white">100%</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-white"><span class="counter" data-target="100" data-decimals="0">100</span>%</div>
           <div class="text-xs text-slate-400 mt-1">End-to-End BRD / FSD / UAT</div>
         </div>
         <div>
@@ -84,23 +157,37 @@
 
   <!-- Core Capabilities (ERP & CRM Matrix) -->
   <section id="capabilities" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="mb-10">
-      <div class="text-xs font-bold uppercase tracking-wider text-[#0A6ED1]">Solutions &amp; Expertise</div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B192C] mt-1">Core Capabilities (ERP &amp; CRM Matrix)</h2>
-      <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
-        Deep functional and technical fluency across SAP S/4HANA master data objects, CRM sales pipelines, and enterprise process orchestration.
-      </p>
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-[#0A6ED1]">Solutions &amp; Expertise</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B192C] mt-1">Core Capabilities (ERP &amp; CRM Matrix)</h2>
+        <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+          Deep functional and technical fluency across SAP S/4HANA master data objects, CRM sales pipelines, and enterprise process orchestration.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter capabilities">
+        <button type="button" data-cap-filter="All" class="cap-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0B192C] text-white transition">All Domains</button>
+        <button type="button" data-cap-filter="MDG" class="cap-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-[#0A6ED1] transition">MDG &amp; Data</button>
+        <button type="button" data-cap-filter="CRM" class="cap-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-[#0A6ED1] transition">CRM &amp; Sales</button>
+        <button type="button" data-cap-filter="BA" class="cap-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-[#0A6ED1] transition">BA &amp; Delivery</button>
+        <button type="button" data-cap-filter="INT" class="cap-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-[#0A6ED1] transition">Integration</button>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- Card 1 -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-[#0A6ED1] transition">
-        <div class="w-10 h-10 rounded-lg bg-blue-50 text-[#0A6ED1] flex items-center justify-center font-extrabold text-sm mb-4">MDG</div>
+      <div data-cap="MDG" class="cap-card reveal bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-[#0A6ED1]">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-[#0A6ED1] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-[#0A6ED1]">MDG &amp; S/4HANA</span>
+        </div>
         <h3 class="text-lg font-bold text-[#0B192C]">SAP S/4HANA &amp; MDG</h3>
         <p class="text-sm text-slate-600 mt-1.5">Centralized master data governance, golden-record standardization, and cutover migration.</p>
         <div class="mt-4 space-y-3 text-xs">
           <div>
-            <div class="font-bold text-slate-800 uppercase tracking-wide mb-1">Key Objects &amp; Tables</div>
+            <div class="font-bold text-slate-800 uppercase tracking-wide mb-1.5">Key Objects &amp; Tables</div>
             <div class="flex flex-wrap gap-1.5">
               <span class="px-2 py-0.5 bg-slate-100 rounded font-mono text-slate-700">BP (BUT000)</span>
               <span class="px-2 py-0.5 bg-slate-100 rounded font-mono text-slate-700">KNA1 / LFA1</span>
@@ -117,13 +204,18 @@
       </div>
 
       <!-- Card 2 -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-[#0A6ED1] transition">
-        <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-sm mb-4">CRM</div>
+      <div data-cap="CRM" class="cap-card reveal bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-indigo-500">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-4a4 4 0 11-8 0 4 4 0 018 0zm6 3a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600">CRM Solutions</span>
+        </div>
         <h3 class="text-lg font-bold text-[#0B192C]">CRM Solutions &amp; Sales Integration</h3>
         <p class="text-sm text-slate-600 mt-1.5">Seamless alignment between customer-facing CRM pipelines and back-office SAP ERP fulfillment.</p>
         <div class="mt-4 space-y-3 text-xs">
           <div>
-            <div class="font-bold text-slate-800 uppercase tracking-wide mb-1">Key Objects</div>
+            <div class="font-bold text-slate-800 uppercase tracking-wide mb-1.5">Key Objects</div>
             <div class="flex flex-wrap gap-1.5">
               <span class="px-2 py-0.5 bg-slate-100 rounded text-slate-700">Accounts &amp; Contacts</span>
               <span class="px-2 py-0.5 bg-slate-100 rounded text-slate-700">Opportunities</span>
@@ -140,13 +232,18 @@
       </div>
 
       <!-- Card 3 -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-[#0A6ED1] transition">
-        <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-extrabold text-sm mb-4">BA</div>
+      <div data-cap="BA" class="cap-card reveal bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-emerald-600">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Business Analysis</span>
+        </div>
         <h3 class="text-lg font-bold text-[#0B192C]">ERP Business Analysis &amp; Delivery</h3>
         <p class="text-sm text-slate-600 mt-1.5">Translating complex business goals into structured specifications, workflows, and tested releases.</p>
         <div class="mt-4 space-y-3 text-xs">
           <div>
-            <div class="font-bold text-slate-800 uppercase tracking-wide mb-1">Deliverables &amp; Methods</div>
+            <div class="font-bold text-slate-800 uppercase tracking-wide mb-1.5">Deliverables &amp; Methods</div>
             <div class="flex flex-wrap gap-1.5">
               <span class="px-2 py-0.5 bg-slate-100 rounded text-slate-700">BRD / FSD</span>
               <span class="px-2 py-0.5 bg-slate-100 rounded text-slate-700">BPMN / Signavio</span>
@@ -162,13 +259,18 @@
       </div>
 
       <!-- Card 4 -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-[#0A6ED1] transition">
-        <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center font-extrabold text-sm mb-4">INT</div>
+      <div data-cap="INT" class="cap-card reveal bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-amber-500">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">P2P &amp; O2C</span>
+        </div>
         <h3 class="text-lg font-bold text-[#0B192C]">Enterprise Process Integration (P2P &amp; O2C)</h3>
         <p class="text-sm text-slate-600 mt-1.5">Cross-module automation spanning MM, SD, FI, and external cloud interfaces.</p>
         <div class="mt-4 space-y-3 text-xs">
           <div>
-            <div class="font-bold text-slate-800 uppercase tracking-wide mb-1">Modules &amp; Protocols</div>
+            <div class="font-bold text-slate-800 uppercase tracking-wide mb-1.5">Modules &amp; Protocols</div>
             <div class="flex flex-wrap gap-1.5">
               <span class="px-2 py-0.5 bg-slate-100 rounded text-slate-700">MM / FI</span>
               <span class="px-2 py-0.5 bg-slate-100 rounded text-slate-700">SD / FI</span>
@@ -188,23 +290,171 @@
   <!-- Flagship Interactive Case Study -->
   <section id="case-study" class="bg-white border-y border-slate-200 py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8">
-        <div class="text-xs font-bold uppercase tracking-wider text-[#0A6ED1]">Flagship Case Study</div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B192C] mt-1">S/4HANA Data Migration &amp; Governance (MDG) Blueprint</h2>
-        <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-3xl">
-          Consolidating duplicate Customer, Vendor, and Material records across three legacy ERPs into unified SAP S/4HANA Business Partner and Material Master structures.
-        </p>
+
+      <!-- Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0A6ED1]">
+            <span class="w-2 h-2 rounded-full bg-[#0A6ED1]"></span>
+            Flagship Case Study
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0B192C] mt-1.5">S/4HANA Data Migration &amp; Governance (MDG) Blueprint</h2>
+          <p class="text-slate-600 mt-2.5 text-sm sm:text-base leading-relaxed">
+            Consolidating fragmented Customer, Vendor, and Material master records across three regional legacy ERPs into a single governed SAP S/4HANA Business Partner and Material Master hub—complete with BRF+ validation, dual-approval workflows, and real-time DRF replication.
+          </p>
+        </div>
+        <a href="assets/docs/S4HANA_MDG_Blueprint_Summary.md" download class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs sm:text-sm font-semibold text-[#0B192C] transition">
+          <svg class="w-4 h-4 text-[#0A6ED1]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+          <span>Download Summary Brief</span>
+        </a>
       </div>
 
-      <!-- BRD Table with Search & Priority Filters -->
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-10">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-          <h3 class="text-lg font-bold text-[#0B192C]">Business Requirements (BRD)</h3>
+      <!-- Quick-Jump Sub-Nav Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8">
+        <a href="#cs-overview" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0B192C] text-white transition">Overview &amp; Impact</a>
+        <a href="#cs-brd" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">BRD Matrix (8)</a>
+        <a href="#cs-workflow" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Interactive Workflow</a>
+        <a href="#cs-sandbox" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">BRF+ Dedup Sandbox</a>
+        <a href="#cs-mapping" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Field Mapping (10)</a>
+        <a href="#cs-uat" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">UAT &amp; Cutover</a>
+      </div>
+
+      <!-- 1. Project Snapshot, Legacy Consolidation & Data Quality Impact -->
+      <div id="cs-overview" class="scroll-mt-24 space-y-6 mb-10">
+        <!-- Snapshot Metadata -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 reveal">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Landscape Scope</div>
+            <div class="text-sm font-bold text-[#0B192C] mt-1">3 Legacy ERPs → S/4HANA MDG</div>
+            <div class="text-xs text-slate-500 mt-0.5">Manufacturing, Distribution &amp; Subsidiary</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Primary Objects</div>
+            <div class="text-sm font-bold text-[#0B192C] mt-1">BP, Customer, Vendor, Material</div>
+            <div class="text-xs text-slate-500 mt-0.5 font-mono">BUT000 • MARA • MARC • MBEW</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Role &amp; Governance</div>
+            <div class="text-sm font-bold text-[#0B192C] mt-1">SAP MDG Functional BA</div>
+            <div class="text-xs text-slate-500 mt-0.5">BRD, FSD, Mapping, BRF+ &amp; UAT</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Delivery Approach</div>
+            <div class="text-sm font-bold text-[#0B192C] mt-1">SAP Activate • Hybrid Agile</div>
+            <div class="text-xs text-slate-500 mt-0.5">3 Mock Cutovers + Parallel Run</div>
+          </div>
+        </div>
+
+        <!-- Consolidation Story & Animated Impact Metrics -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
+          <!-- Legacy Consolidation Funnel -->
+          <div class="lg:col-span-6 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-bold text-[#0B192C]">Legacy ERP Consolidation Funnel</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-[#0A6ED1]">Representative Scope</span>
+            </div>
+            <div class="space-y-3.5 text-xs">
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                  <span>1. Extracted Raw Records (ERP-A, ERP-B, ERP-C)</span>
+                  <span class="font-mono text-[#0B192C]">142,000</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="metric-bar-fill h-full bg-slate-500 rounded-full" data-width="100%" style="width: 0%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                  <span>2. Cleansed &amp; Tax/Address Standardized</span>
+                  <span class="font-mono text-[#0B192C]">118,500</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="metric-bar-fill h-full bg-sky-500 rounded-full" data-width="83%" style="width: 0%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                  <span>3. Deduplicated Golden Records Loaded (LTMC)</span>
+                  <span class="font-mono text-[#0A6ED1]">96,200</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="metric-bar-fill h-full bg-[#0A6ED1] rounded-full" data-width="68%" style="width: 0%;"></div>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-slate-200 grid grid-cols-3 gap-2 text-center">
+                <div class="bg-white rounded-lg p-2 border border-slate-200">
+                  <div class="font-bold text-[#0B192C]">ERP-A</div>
+                  <div class="text-[11px] text-slate-500">Manufacturing</div>
+                </div>
+                <div class="bg-white rounded-lg p-2 border border-slate-200">
+                  <div class="font-bold text-[#0B192C]">ERP-B</div>
+                  <div class="text-[11px] text-slate-500">Distribution</div>
+                </div>
+                <div class="bg-white rounded-lg p-2 border border-slate-200">
+                  <div class="font-bold text-[#0B192C]">ERP-C</div>
+                  <div class="text-[11px] text-slate-500">Acquired Unit</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Before vs After Data Quality Scorecard -->
+          <div class="lg:col-span-6 bg-[#0B192C] text-white rounded-2xl p-6">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-bold">Data Quality &amp; Governance Outcomes</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Post-MDG Target</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                <div class="text-slate-400">Duplicate BP Rate</div>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="text-xl font-extrabold text-emerald-400">0.8%</span>
+                  <span class="text-[11px] line-through text-slate-400">18.4%</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">Fuzzy check &ge; 85% similarity</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                <div class="text-slate-400">Tax ID / GSTIN Accuracy</div>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="text-xl font-extrabold text-sky-400">99.7%</span>
+                  <span class="text-[11px] line-through text-slate-400">64.0%</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">Mandatory BRF+ validation</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                <div class="text-slate-400">Record Creation SLA</div>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="text-xl font-extrabold text-emerald-400">&lt; 4 hrs</span>
+                  <span class="text-[11px] line-through text-slate-400">5.5 days</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">Parallel steward workflow</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                <div class="text-slate-400">Month-End Recon Effort</div>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="text-xl font-extrabold text-sky-400">-65%</span>
+                  <span class="text-[11px] text-slate-300">hours</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-1">Unified BP ID across CRM &amp; FI</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Expanded Interactive BRD Table -->
+      <div id="cs-brd" class="scroll-mt-24 bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-10 reveal">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-[#0B192C]">Business Requirements Document (BRD) Matrix</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Click any row to inspect acceptance criteria, owning team, and linked SAP object. <span id="brd-count" class="font-semibold text-[#0A6ED1]">Showing 8 of 8</span></p>
+          </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button data-filter="All" class="brd-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border bg-[#0A6ED1] text-white border-[#0A6ED1]">All</button>
-            <button data-filter="High" class="brd-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border bg-white text-slate-600 border-slate-200">High</button>
-            <button data-filter="Medium" class="brd-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border bg-white text-slate-600 border-slate-200">Medium</button>
-            <input id="brd-search" type="text" placeholder="Search requirements..." class="px-3 py-1.5 rounded-lg text-xs border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0A6ED1]" />
+            <button data-filter="All" class="brd-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border bg-[#0A6ED1] text-white border-[#0A6ED1] transition">All</button>
+            <button data-filter="High" class="brd-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border bg-white text-slate-600 border-slate-200 transition">High</button>
+            <button data-filter="Medium" class="brd-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border bg-white text-slate-600 border-slate-200 transition">Medium</button>
+            <button data-filter="Low" class="brd-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border bg-white text-slate-600 border-slate-200 transition">Low</button>
+            <input id="brd-search" type="text" placeholder="Search requirements..." class="px-3 py-1.5 rounded-lg text-xs border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0A6ED1] w-44 sm:w-52" />
           </div>
         </div>
         <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl">
@@ -215,166 +465,314 @@
                 <th class="px-4 py-3">Category</th>
                 <th class="px-4 py-3">Requirement Description</th>
                 <th class="px-4 py-3">Priority</th>
+                <th class="px-4 py-3 text-right">Details</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200">
-              <tr data-priority="High">
-                <td class="px-4 py-3 font-mono text-xs font-bold text-[#0A6ED1]">BR-01</td>
-                <td class="px-4 py-3 font-medium">Data Quality</td>
-                <td class="px-4 py-3 text-slate-600">Enforce mandatory checks (Tax ID/GSTIN, Legal Name, Address, Payment Terms) before record creation.</td>
-                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700">High</span></td>
-              </tr>
-              <tr data-priority="High">
-                <td class="px-4 py-3 font-mono text-xs font-bold text-[#0A6ED1]">BR-02</td>
-                <td class="px-4 py-3 font-medium">Deduplication</td>
-                <td class="px-4 py-3 text-slate-600">Fuzzy-matching logic (Name + City + Tax ID ≥ 85% similarity) flags duplicates prior to approval.</td>
-                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700">High</span></td>
-              </tr>
-              <tr data-priority="High">
-                <td class="px-4 py-3 font-mono text-xs font-bold text-[#0A6ED1]">BR-03</td>
-                <td class="px-4 py-3 font-medium">Governance</td>
-                <td class="px-4 py-3 text-slate-600">Bank detail changes route through dual-approval workflow (Procurement + Finance).</td>
-                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700">High</span></td>
-              </tr>
-              <tr data-priority="High">
-                <td class="px-4 py-3 font-mono text-xs font-bold text-[#0A6ED1]">BR-04</td>
-                <td class="px-4 py-3 font-medium">Mapping</td>
-                <td class="px-4 py-3 text-slate-600">Legacy Customer/Vendor codes map 1:1 to unified S/4HANA Business Partner (BP) IDs.</td>
-                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700">High</span></td>
-              </tr>
-              <tr data-priority="Medium">
-                <td class="px-4 py-3 font-mono text-xs font-bold text-[#0A6ED1]">BR-05</td>
-                <td class="px-4 py-3 font-medium">Replication</td>
-                <td class="px-4 py-3 text-slate-600">Approved golden records replicate from MDG Hub to S/4HANA &amp; CRM via IDoc/SOAP.</td>
-                <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">Medium</span></td>
-              </tr>
+            <tbody class="divide-y divide-slate-200" id="brd-tbody">
+              <!-- Populated dynamically by js/main.js for clean expand/collapse -->
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Process Flow Toggle -->
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-10">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-          <h3 class="text-lg font-bold text-[#0B192C]">As-Is vs. To-Be Governance Flow</h3>
-          <div class="flex gap-2">
-            <button id="btn-asis" onclick="setProcessView('asis')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">As-Is (Legacy)</button>
-            <button id="btn-tobe" onclick="setProcessView('tobe')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#0A6ED1] text-white shadow-sm transition">To-Be (SAP MDG)</button>
+      <!-- 3. Interactive Step-by-Step Governance Workflow Explorer -->
+      <div id="cs-workflow" class="scroll-mt-24 bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-10 reveal">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-[#0B192C]">Interactive Governance Workflow Explorer</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Switch between Legacy As-Is and SAP MDG To-Be, click any stage node, or auto-play the end-to-end flow.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex bg-white border border-slate-200 p-1 rounded-lg">
+              <button id="btn-asis" type="button" onclick="setProcessView('asis')" class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">As-Is (Legacy)</button>
+              <button id="btn-tobe" type="button" onclick="setProcessView('tobe')" class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-[#0A6ED1] text-white shadow-sm transition">To-Be (SAP MDG)</button>
+            </div>
+            <button id="wf-play-btn" type="button" onclick="toggleWorkflowPlay()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#0B192C] hover:bg-slate-800 text-white transition inline-flex items-center gap-1.5">
+              <span id="wf-play-icon">▶</span>
+              <span id="wf-play-label">Play Flow</span>
+            </button>
           </div>
         </div>
-        <div id="panel-asis" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-white p-4 rounded-xl border border-amber-200"><div class="text-xs font-bold text-amber-600 mb-1">Step 1</div><p class="text-sm text-slate-700">Business user submits spreadsheet/email request to regional IT.</p></div>
-          <div class="bg-white p-4 rounded-xl border border-amber-200"><div class="text-xs font-bold text-amber-600 mb-1">Step 2</div><p class="text-sm text-slate-700">Manual record creation in Local ERP 1, 2, or 3 with no duplicate check.</p></div>
-          <div class="bg-white p-4 rounded-xl border border-amber-200"><div class="text-xs font-bold text-amber-600 mb-1">Step 3</div><p class="text-sm text-slate-700">Inconsistent reporting across CRM &amp; ERP; heavy month-end reconciliation.</p></div>
+
+        <!-- Mode Summary Bar -->
+        <div id="wf-summary-bar" class="mb-5 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl border text-xs bg-blue-50/70 border-blue-200 text-slate-700">
+          <!-- Populated dynamically -->
         </div>
-        <div id="panel-tobe" class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div class="bg-white p-4 rounded-xl border border-blue-200"><div class="text-xs font-bold text-[#0A6ED1] mb-1">Step 1 • CR Request</div><p class="text-sm text-slate-700">Requestor raises standardized Change Request in MDG portal.</p></div>
-          <div class="bg-white p-4 rounded-xl border border-blue-200"><div class="text-xs font-bold text-[#0A6ED1] mb-1">Step 2 • BRF+ Check</div><p class="text-sm text-slate-700">Automated mandatory checks &amp; fuzzy duplicate matching.</p></div>
-          <div class="bg-white p-4 rounded-xl border border-blue-200"><div class="text-xs font-bold text-[#0A6ED1] mb-1">Step 3 • Dual Approval</div><p class="text-sm text-slate-700">Data Steward &amp; Finance verify tax, bank &amp; reconciliation views.</p></div>
-          <div class="bg-white p-4 rounded-xl border border-blue-200"><div class="text-xs font-bold text-[#0A6ED1] mb-1">Step 4 • DRF Sync</div><p class="text-sm text-slate-700">Golden record activates &amp; replicates to S/4HANA and CRM.</p></div>
+
+        <!-- Progress Track -->
+        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mb-5">
+          <div id="wf-progress-bar" class="metric-bar-fill h-full bg-[#0A6ED1] rounded-full" style="width: 20%;"></div>
+        </div>
+
+        <!-- Clickable Workflow Nodes -->
+        <div id="wf-nodes-grid" class="grid grid-cols-1 md:grid-cols-5 gap-3 mb-5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Live Step Detail Inspector -->
+        <div id="wf-inspector" class="wf-inspector bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <!-- Populated dynamically -->
         </div>
       </div>
 
-      <!-- Source-to-Target Mapping & UAT -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+      <!-- 4. Interactive BRF+ Fuzzy Match Deduplication Sandbox -->
+      <div id="cs-sandbox" class="scroll-mt-24 bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-10 reveal">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0A6ED1] mb-1">
+              <span>Live Interactive Sandbox</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#0B192C]">BRF+ Fuzzy Match Deduplication Simulator</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Test how MDG evaluates new Business Partner Change Requests against existing golden records (<span class="font-mono">BUT000 / DFKKBPTAXNUM</span>) before workflow submission.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="loadDedupPreset('exact')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">Preset: Exact GSTIN</button>
+            <button type="button" onclick="loadDedupPreset('fuzzy')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition">Preset: Fuzzy Name</button>
+            <button type="button" onclick="loadDedupPreset('clean')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition">Preset: Clean Record</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+            <div>
+              <label for="dedup-name" class="block text-xs font-bold text-slate-700 mb-1">Legal Vendor / Customer Name</label>
+              <input id="dedup-name" type="text" value="Bharat Industrial Supplies Pvt Ltd" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0A6ED1]" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="dedup-city" class="block text-xs font-bold text-slate-700 mb-1">City</label>
+                <input id="dedup-city" type="text" value="Kolkata" class="w-full px-3 py-2 rounded-lg text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0A6ED1]" />
+              </div>
+              <div>
+                <label for="dedup-tax" class="block text-xs font-bold text-slate-700 mb-1">Tax ID / GSTIN</label>
+                <input id="dedup-tax" type="text" value="19AABCB1234F1Z5" class="w-full px-3 py-2 rounded-lg text-sm font-mono uppercase border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0A6ED1]" />
+              </div>
+            </div>
+            <button type="button" onclick="runDedupCheck()" class="w-full py-2.5 rounded-lg bg-[#0A6ED1] hover:bg-[#085CAF] text-white text-sm font-semibold shadow-sm transition">
+              Run BRF+ Duplicate Check
+            </button>
+            <div class="text-[11px] text-slate-500 pt-1">
+              Rule weights: <strong>Tax ID (50%)</strong> • <strong>Legal Name (35%)</strong> • <strong>City (15%)</strong>. Exact GSTIN auto-blocks at 100%.
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between" id="dedup-result">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Expanded Source-to-Target Mapping & UAT + Cutover Readiness -->
+      <div id="cs-mapping" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
+        <!-- Mapping Table -->
+        <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h3 class="text-base font-bold text-[#0B192C]">Source-to-Target Field Mapping</h3>
-            <div class="flex gap-1.5">
-              <button data-map="All" onclick="filterMapping('All')" class="map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0B192C] text-white transition">All</button>
-              <button data-map="BP" onclick="filterMapping('BP')" class="map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">BP</button>
-              <button data-map="Material" onclick="filterMapping('Material')" class="map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Material</button>
+            <div>
+              <h3 class="text-base font-bold text-[#0B192C]">Source-to-Target Field Mapping</h3>
+              <p class="text-xs text-slate-500">Includes legacy transformation &amp; BRF+ validation rules.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button data-map="All" onclick="filterMapping('All')" class="map-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#0B192C] text-white transition">All (10)</button>
+              <button data-map="BP" onclick="filterMapping('BP')" class="map-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-[#0A6ED1] transition">BP</button>
+              <button data-map="Material" onclick="filterMapping('Material')" class="map-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-[#0A6ED1] transition">Material</button>
+              <button data-map="FI" onclick="filterMapping('FI')" class="map-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-[#0A6ED1] transition">FI</button>
             </div>
           </div>
           <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl">
             <table id="mapping-table" class="w-full text-left text-xs">
               <thead class="bg-slate-100 text-slate-700">
-                <tr><th class="p-2.5">Legacy Field</th><th class="p-2.5">SAP Table</th><th class="p-2.5">Target Field</th></tr>
+                <tr>
+                  <th class="p-2.5 font-bold">Legacy Field</th>
+                  <th class="p-2.5 font-bold">SAP Table</th>
+                  <th class="p-2.5 font-bold">Target Field</th>
+                  <th class="p-2.5 font-bold">Transformation / Rule</th>
+                </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200 font-mono">
-                <tr data-domain="BP"><td class="p-2.5">VEND_NAME</td><td class="p-2.5 text-[#0A6ED1]">BUT000</td><td class="p-2.5">NAME_ORG1</td></tr>
-                <tr data-domain="BP"><td class="p-2.5">TAX_GSTIN</td><td class="p-2.5 text-[#0A6ED1]">DFKKBPTAXNUM</td><td class="p-2.5">TAXNUM</td></tr>
-                <tr data-domain="BP"><td class="p-2.5">CUST_CODE</td><td class="p-2.5 text-[#0A6ED1]">KNA1</td><td class="p-2.5">KUNNR</td></tr>
-                <tr data-domain="Material"><td class="p-2.5">ITEM_ID</td><td class="p-2.5 text-[#0A6ED1]">MARA</td><td class="p-2.5">MATNR</td></tr>
-                <tr data-domain="Material"><td class="p-2.5">PLANT_CODE</td><td class="p-2.5 text-[#0A6ED1]">MARC</td><td class="p-2.5">WERKS</td></tr>
+              <tbody class="divide-y divide-slate-200">
+                <tr data-domain="BP"><td class="p-2.5 font-mono">VEND_NAME</td><td class="p-2.5 font-mono text-[#0A6ED1] font-semibold">BUT000</td><td class="p-2.5 font-mono">NAME_ORG1</td><td class="p-2.5 text-slate-600">Trim spaces, Title Case, max 40 chars</td></tr>
+                <tr data-domain="BP"><td class="p-2.5 font-mono">TAX_GSTIN</td><td class="p-2.5 font-mono text-[#0A6ED1] font-semibold">DFKKBPTAXNUM</td><td class="p-2.5 font-mono">TAXNUM</td><td class="p-2.5 text-slate-600">15-char regex + unique check</td></tr>
+                <tr data-domain="BP"><td class="p-2.5 font-mono">CUST_CODE</td><td class="p-2.5 font-mono text-[#0A6ED1] font-semibold">KNA1</td><td class="p-2.5 font-mono">KUNNR</td><td class="p-2.5 text-slate-600">1:1 crosswalk to unified BP number</td></tr>
+                <tr data-domain="BP"><td class="p-2.5 font-mono">VEND_CODE</td><td class="p-2.5 font-mono text-[#0A6ED1] font-semibold">LFA1</td><td class="p-2.5 font-mono">LIFNR</td><td class="p-2.5 text-slate-600">CVI sync; merge dual-role Cust/Vend</td></tr>
+                <tr data-domain="Material"><td class="p-2.5 font-mono">ITEM_ID</td><td class="p-2.5 font-mono text-[#0A6ED1] font-semibold">MARA</td><td class="p-2.5 font-mono">MATNR</td><td class="p-2.5 text-slate-600">Zero-pad to 18 chars (internal range)</td></tr>
+                <tr data-domain="Material"><td class="p-2.5 font-mono">PLANT_CODE</td><td class="p-2.5 font-mono text-[#0A6ED1] font-semibold">MARC</td><td class="p-2.5 font-mono">WERKS</td><td class="p-2.5 text-slate-600">Map 9 legacy sites to 4 S/4 plants</td></tr>
+                <tr data-domain="Material"><td class="p-2.5 font-mono">VAL_CLASS</td><td class="p-2.5 font-mono text-[#0A6ED1] font-semibold">MBEW</td><td class="p-2.5 font-mono">BKLAS</td><td class="p-2.5 text-slate-600">Mandatory by Material Type (ROH/FERT)</td></tr>
+                <tr data-domain="FI"><td class="p-2.5 font-mono">BANK_IFSC</td><td class="p-2.5 font-mono text-[#0A6ED1] font-semibold">BNKA / LFBK</td><td class="p-2.5 font-mono">BANKL</td><td class="p-2.5 text-slate-600">Dual approval + IFSC checksum verify</td></tr>
+                <tr data-domain="FI"><td class="p-2.5 font-mono">RECON_ACCT</td><td class="p-2.5 font-mono text-[#0A6ED1] font-semibold">LFB1 / KNB1</td><td class="p-2.5 font-mono">AKONT</td><td class="p-2.5 text-slate-600">Derive from Vendor/Cust acct group</td></tr>
+                <tr data-domain="FI"><td class="p-2.5 font-mono">PAY_TERMS</td><td class="p-2.5 font-mono text-[#0A6ED1] font-semibold">LFB1 / KNB1</td><td class="p-2.5 font-mono">ZTERM</td><td class="p-2.5 text-slate-600">Harmonize 22 codes → 6 global terms</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-          <h3 class="text-base font-bold text-[#0B192C] mb-4">UAT Test Case Highlights</h3>
-          <div class="space-y-2.5">
-            <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
-              <button onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex items-center justify-between text-sm font-semibold text-slate-800 hover:bg-slate-50">
-                <span>UAT-01: Duplicate Vendor GSTIN Block</span>
-                <span class="acc-icon transition-transform text-slate-400">▼</span>
-              </button>
-              <div class="hidden px-4 pb-3 text-xs text-slate-600 border-t border-slate-100 pt-2">
-                <strong>Expected:</strong> System blocks Change Request submission and displays existing matching BP ID before workflow routing.
+        <!-- UAT Scenarios + Interactive Cutover Checklist -->
+        <div id="cs-uat" class="scroll-mt-24 lg:col-span-5 space-y-6">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold text-[#0B192C]">UAT Test Case Highlights (5)</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">5/5 Passed</span>
+            </div>
+            <div class="space-y-2" id="uat-accordion-list">
+              <div class="accordion-item is-open bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
+                  <span class="truncate"><span class="font-mono text-[#0A6ED1] mr-1.5">UAT-01</span> Duplicate Vendor GSTIN Block</span>
+                  <span class="acc-icon transition-transform text-slate-400 shrink-0">▼</span>
+                </button>
+                <div class="accordion-body">
+                  <div>
+                    <div class="px-4 pb-3.5 text-xs text-slate-600 border-t border-slate-100 pt-2.5 space-y-1">
+                      <div><strong class="text-slate-800">Test Type:</strong> Negative • BRF+ Validation</div>
+                      <div><strong class="text-slate-800">Expected:</strong> System blocks CR submission and surfaces existing matching BP ID before workflow routing.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
+                  <span class="truncate"><span class="font-mono text-[#0A6ED1] mr-1.5">UAT-02</span> Material Without Valuation Class</span>
+                  <span class="acc-icon transition-transform text-slate-400 shrink-0">▼</span>
+                </button>
+                <div class="accordion-body">
+                  <div>
+                    <div class="px-4 pb-3.5 text-xs text-slate-600 border-t border-slate-100 pt-2.5 space-y-1">
+                      <div><strong class="text-slate-800">Test Type:</strong> Validation • MM / FI Integration</div>
+                      <div><strong class="text-slate-800">Expected:</strong> BRF+ halts workflow step and displays actionable field-level error pointing to <span class="font-mono">MBEW-BKLAS</span>.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
+                  <span class="truncate"><span class="font-mono text-[#0A6ED1] mr-1.5">UAT-03</span> CRM-to-S/4HANA BP Replication</span>
+                  <span class="acc-icon transition-transform text-slate-400 shrink-0">▼</span>
+                </button>
+                <div class="accordion-body">
+                  <div>
+                    <div class="px-4 pb-3.5 text-xs text-slate-600 border-t border-slate-100 pt-2.5 space-y-1">
+                      <div><strong class="text-slate-800">Test Type:</strong> Integration • DRF / IDoc</div>
+                      <div><strong class="text-slate-800">Expected:</strong> Approved BP replicates to CRM and S/4HANA within 60 seconds with status 53 (zero IDoc errors).</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
+                  <span class="truncate"><span class="font-mono text-[#0A6ED1] mr-1.5">UAT-04</span> Bank Change Dual-Approval Gate</span>
+                  <span class="acc-icon transition-transform text-slate-400 shrink-0">▼</span>
+                </button>
+                <div class="accordion-body">
+                  <div>
+                    <div class="px-4 pb-3.5 text-xs text-slate-600 border-t border-slate-100 pt-2.5 space-y-1">
+                      <div><strong class="text-slate-800">Test Type:</strong> Governance • SOX Control</div>
+                      <div><strong class="text-slate-800">Expected:</strong> Modifying <span class="font-mono">LFBK</span> routes sequentially to Procurement Lead and Finance Controller; self-approval blocked.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <button type="button" onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
+                  <span class="truncate"><span class="font-mono text-[#0A6ED1] mr-1.5">UAT-05</span> Dual-Role Customer &amp; Vendor CVI</span>
+                  <span class="acc-icon transition-transform text-slate-400 shrink-0">▼</span>
+                </button>
+                <div class="accordion-body">
+                  <div>
+                    <div class="px-4 pb-3.5 text-xs text-slate-600 border-t border-slate-100 pt-2.5 space-y-1">
+                      <div><strong class="text-slate-800">Test Type:</strong> Data Integrity • CVI Sync</div>
+                      <div><strong class="text-slate-800">Expected:</strong> Extending an existing Customer BP with Vendor role preserves single BP ID across <span class="font-mono">KNA1</span> &amp; <span class="font-mono">LFA1</span>.</div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
-              <button onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex items-center justify-between text-sm font-semibold text-slate-800 hover:bg-slate-50">
-                <span>UAT-02: Material Without Valuation Class</span>
-                <span class="acc-icon transition-transform text-slate-400">▼</span>
-              </button>
-              <div class="hidden px-4 pb-3 text-xs text-slate-600 border-t border-slate-100 pt-2">
-                <strong>Expected:</strong> BRF+ validation rule halts workflow step and surfaces actionable field-level error message.
-              </div>
+          </div>
+
+          <!-- Interactive Cutover Readiness Checklist -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-[#0B192C]">Cutover Readiness Tracker</h3>
+              <button type="button" onclick="resetCutover()" class="text-[11px] font-semibold text-[#0A6ED1] hover:underline">Reset</button>
             </div>
-            <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
-              <button onclick="toggleAccordion(this)" class="w-full px-4 py-3 text-left flex items-center justify-between text-sm font-semibold text-slate-800 hover:bg-slate-50">
-                <span>UAT-03: CRM-to-S/4HANA BP Replication</span>
-                <span class="acc-icon transition-transform text-slate-400">▼</span>
-              </button>
-              <div class="hidden px-4 pb-3 text-xs text-slate-600 border-t border-slate-100 pt-2">
-                <strong>Expected:</strong> Approved BP replicates to CRM and target ERP within 60 seconds with zero IDoc errors.
-              </div>
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-slate-500">Click tasks to simulate go-live sign-off</span>
+              <span id="cutover-pct" class="font-bold text-[#0A6ED1]">67% Ready</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-4">
+              <div id="cutover-bar" class="metric-bar-fill h-full bg-emerald-500 rounded-full" style="width: 67%;"></div>
+            </div>
+            <div class="space-y-2 text-xs" id="cutover-list">
+              <!-- Populated dynamically -->
             </div>
           </div>
         </div>
       </div>
+
     </div>
   </section>
 
   <!-- Additional ERP & CRM Initiatives (Opens Popup Modal) -->
   <section id="initiatives" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="mb-10">
+    <div class="mb-10 reveal">
       <div class="text-xs font-bold uppercase tracking-wider text-[#0A6ED1]">Interactive Project Explorer</div>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B192C] mt-1">Additional ERP &amp; CRM Initiatives</h2>
       <p class="text-slate-600 mt-2 text-sm sm:text-base">
-        Click any initiative banner to open its full-screen implementation blueprint popup with case study scenario, KPIs, implementation matrix, workflow toggle, and technical artifacts.
+        Click any initiative banner to open its full-screen implementation blueprint popup with architecture flow, KPIs, implementation matrix, UAT scenarios, risks, and workflow toggle.
       </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <button onclick="openInitiativeModal('p2p')" class="initiative-card text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-sm cursor-pointer">
-        <div class="text-xs font-bold uppercase tracking-wider text-[#0A6ED1] mb-2">MM / FI • Procure-to-Pay</div>
+      <button onclick="openInitiativeModal('p2p')" class="initiative-card reveal text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-sm cursor-pointer">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#0A6ED1]">MM / FI • Procure-to-Pay</div>
+          <span class="px-2 py-0.5 rounded-full bg-blue-50 text-[#0A6ED1] text-[10px] font-bold">14 Weeks</span>
+        </div>
         <h3 class="text-lg font-bold text-[#0B192C]">P2P Process Re-engineering &amp; 3-Way Match</h3>
         <p class="text-sm text-slate-600 mt-2">Replacing email requisitions with dynamic PO release strategies and automated invoice variance handling.</p>
-        <div class="mt-4 text-xs font-bold text-[#0A6ED1] inline-flex items-center gap-1">View Implementation Blueprint →</div>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700">-62% PO Cycle</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700">94% 3-Way Match</span>
+        </div>
+        <div class="mt-4 text-xs font-bold text-[#0A6ED1] inline-flex items-center gap-1">View Implementation Blueprint <span class="card-arrow">→</span></div>
       </button>
 
-      <button onclick="openInitiativeModal('o2c')" class="initiative-card text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-sm cursor-pointer">
-        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-2">SD / FI / CRM • Order-to-Cash</div>
+      <button onclick="openInitiativeModal('o2c')" class="initiative-card reveal text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-sm cursor-pointer">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">SD / FI / CRM • Order-to-Cash</div>
+          <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-bold">12 Weeks</span>
+        </div>
         <h3 class="text-lg font-bold text-[#0B192C]">O2C Exception &amp; Credit Block Management</h3>
         <p class="text-sm text-slate-600 mt-2">Real-time FSCM credit exposure alerts linking CRM orders, Credit Control worklists, and Warehouse shipping.</p>
-        <div class="mt-4 text-xs font-bold text-indigo-600 inline-flex items-center gap-1">View Implementation Blueprint →</div>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700">-70% Release Time</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700">-6.5d DSO</span>
+        </div>
+        <div class="mt-4 text-xs font-bold text-indigo-600 inline-flex items-center gap-1">View Implementation Blueprint <span class="card-arrow">→</span></div>
       </button>
 
-      <button onclick="openInitiativeModal('sf')" class="initiative-card text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-sm cursor-pointer">
-        <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Cloud HCM • SuccessFactors</div>
+      <button onclick="openInitiativeModal('sf')" class="initiative-card reveal text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-sm cursor-pointer">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Cloud HCM • SuccessFactors</div>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">10 Weeks</span>
+        </div>
         <h3 class="text-lg font-bold text-[#0B192C]">Employee Onboarding 2.0 Orchestration</h3>
         <p class="text-sm text-slate-600 mt-2">Automated HR-to-IT-to-Admin pre-boarding workflows eliminating Day-1 provisioning delays.</p>
-        <div class="mt-4 text-xs font-bold text-emerald-700 inline-flex items-center gap-1">View Implementation Blueprint →</div>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700">99% Day-1 Ready</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700">-55% HR Effort</span>
+        </div>
+        <div class="mt-4 text-xs font-bold text-emerald-700 inline-flex items-center gap-1">View Implementation Blueprint <span class="card-arrow">→</span></div>
       </button>
 
-      <button onclick="openInitiativeModal('inv')" class="initiative-card text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-sm cursor-pointer">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">MM / Analytics • Supply Chain</div>
+      <button onclick="openInitiativeModal('inv')" class="initiative-card reveal text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-sm cursor-pointer">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-700">MM / Analytics • Supply Chain</div>
+          <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold">8 Weeks</span>
+        </div>
         <h3 class="text-lg font-bold text-[#0B192C]">Inventory Replenishment &amp; KPI Dashboard</h3>
         <p class="text-sm text-slate-600 mt-2">Automated Reorder Point (ROP) alerts, ABC classification, aging buckets, and executive fill-rate reporting.</p>
-        <div class="mt-4 text-xs font-bold text-amber-700 inline-flex items-center gap-1">View Implementation Blueprint →</div>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700">-48% Stockouts</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-700">97.4% Fill Rate</span>
+        </div>
+        <div class="mt-4 text-xs font-bold text-amber-700 inline-flex items-center gap-1">View Implementation Blueprint <span class="card-arrow">→</span></div>
       </button>
     </div>
   </section>
@@ -385,31 +783,60 @@
       <div>© 2026 <strong class="text-white">Ajay Chakraborty</strong> — ERP &amp; CRM Solutions Specialist (SAP)</div>
       <div class="flex items-center gap-5">
         <a href="about.html" class="hover:text-white transition">About &amp; Experience</a>
-        <a href="index.html#case-study" class="hover:text-white transition">MDG Case Study</a>
+        <a href="#case-study" class="hover:text-white transition">MDG Case Study</a>
         <a href="about.html#contact" class="hover:text-white transition">Contact</a>
       </div>
     </div>
   </footer>
 
+  <!-- Floating Back-to-Top Button -->
+  <button id="back-to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-5 right-5 z-30 w-10 h-10 rounded-full bg-[#0B192C] hover:bg-[#0A6ED1] text-white shadow-lg flex items-center justify-center">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
   <!-- Full-Screen Initiative Popup Modal -->
-  <div id="initiative-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-    <div class="modal-animate bg-white w-full max-w-5xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="sticky top-0 bg-white border-b border-slate-200 px-5 sm:px-7 py-4 flex items-center justify-between gap-4">
-        <div class="min-w-0">
+  <div id="initiative-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="modal-panel bg-white w-full max-w-5xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200/80">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-slate-200 px-5 sm:px-7 py-4 flex items-center justify-between gap-4">
+        <div id="modal-header-meta" class="modal-header-meta min-w-0">
           <div id="modal-badge" class="text-[11px] font-bold uppercase tracking-wider text-[#0A6ED1]"></div>
           <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold text-[#0B192C] truncate"></h3>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <div class="hidden sm:flex items-center gap-1.5 mr-2">
-            <button data-init="p2p" onclick="openInitiativeModal('p2p')" class="modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">P2P</button>
-            <button data-init="o2c" onclick="openInitiativeModal('o2c')" class="modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">O2C</button>
-            <button data-init="sf" onclick="openInitiativeModal('sf')" class="modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">SuccessFactors</button>
-            <button data-init="inv" onclick="openInitiativeModal('inv')" class="modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Inventory KPI</button>
+            <button data-init="p2p" onclick="openInitiativeModal('p2p')" class="modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 transition">P2P</button>
+            <button data-init="o2c" onclick="openInitiativeModal('o2c')" class="modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 transition">O2C</button>
+            <button data-init="sf" onclick="openInitiativeModal('sf')" class="modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 transition">SuccessFactors</button>
+            <button data-init="inv" onclick="openInitiativeModal('inv')" class="modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 transition">Inventory KPI</button>
           </div>
           <button onclick="closeInitiativeModal()" aria-label="Close modal" class="w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg flex items-center justify-center transition">×</button>
         </div>
       </div>
-      <div id="modal-body" class="p-5 sm:p-7 overflow-y-auto"></div>
+
+      <!-- Mobile Initiative Switcher -->
+      <div class="sm:hidden flex items-center gap-1.5 px-5 py-2.5 bg-slate-50 border-b border-slate-200 overflow-x-auto no-scrollbar">
+        <button data-init="p2p" onclick="openInitiativeModal('p2p')" class="modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 whitespace-nowrap transition">P2P</button>
+        <button data-init="o2c" onclick="openInitiativeModal('o2c')" class="modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 whitespace-nowrap transition">O2C</button>
+        <button data-init="sf" onclick="openInitiativeModal('sf')" class="modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 whitespace-nowrap transition">SuccessFactors</button>
+        <button data-init="inv" onclick="openInitiativeModal('inv')" class="modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 whitespace-nowrap transition">Inventory KPI</button>
+      </div>
+
+      <div id="modal-body" class="modal-body-content p-5 sm:p-7 overflow-y-auto overscroll-contain flex-1"></div>
+
+      <!-- Modal Footer Navigation -->
+      <div class="bg-slate-50 border-t border-slate-200 px-5 sm:px-7 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="modal-prev-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition inline-flex items-center gap-1.5">
+            <span>←</span><span class="hidden sm:inline">Previous</span><span id="modal-prev-label" class="text-[#0A6ED1] font-bold"></span>
+          </button>
+          <button id="modal-next-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition inline-flex items-center gap-1.5">
+            <span class="hidden sm:inline">Next</span><span id="modal-next-label" class="text-[#0A6ED1] font-bold"></span><span>→</span>
+          </button>
+        </div>
+        <button type="button" onclick="closeInitiativeModal()" class="px-4 py-1.5 rounded-lg bg-[#0B192C] hover:bg-slate-800 text-white text-xs font-semibold transition">
+          Close
+        </button>
+      </div>
     </div>
   </div>
 
