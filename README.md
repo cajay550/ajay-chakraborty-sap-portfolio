@@ -1,14 +1,12 @@
 # Ajay Chakraborty — ERP & CRM Solutions Specialist (SAP) Portfolio
 
-A lightweight, static, GitHub Pages-ready portfolio website structured as a full-fledged project explorer.
+A lightweight, static, GitHub Pages-ready portfolio website structured as a full-fledged project explorer. Styled entirely with Tailwind CSS (Play CDN) with theme tokens/config defined inline in each HTML file.
 
 ## Folder Structure
 ```text
 ajay-chakraborty-sap-portfolio/
 ├── index.html          # Main portfolio explorer, MDG case study & interactive initiative modals
 ├── about.html          # Profile, experience timeline & contact section
-├── css/
-│   └── style.css       # Custom enterprise CSS complementing Tailwind CDN
 ├── js/
 │   └── main.js         # BRD filtering, process toggles, mapping filters, accordions & modal engine
 └── assets/

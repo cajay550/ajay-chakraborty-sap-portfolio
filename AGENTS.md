@@ -3,7 +3,7 @@
 ## Structure and deployment
 - Buildless static GitHub Pages site; deploy from `main` root. No `package.json`, bundler, tests, CI, lint, or typecheck commands.
 - `index.html` = portfolio explorer + flagship S/4HANA MDG case study; `about.html` = profile/timeline/contact. `about.html` intentionally does not load `js/main.js`.
-- `css/style.css` complements Tailwind Play CDN (`https://cdn.tailwindcss.com`) and Google Fonts (`@import` in CSS); full styling requires internet. `assets/fonts/` is only an optional self-hosted fallback.
+- All styling is Tailwind CSS via `https://cdn.tailwindcss.com`; `tailwind.config` (SAP palette, `Inter`/`JetBrains Mono`, custom keyframes/animations) and Google Fonts `<link>`s are duplicated in both HTML heads. Full styling requires internet; there is no local stylesheet (`assets/fonts/` is an optional fallback).
 
 ## JS wiring
 - `js/main.js` is a classic script loaded only by `index.html`. Every UI handler is an inline `onclick` attribute in HTML or in JS-generated template strings, so top-level functions must stay global on `window` — do not convert to `type="module"` or wrap in an IIFE.
@@ -11,9 +11,9 @@
 - Adding an initiative requires updating `INITIATIVES`, `INITIATIVE_ORDER`, and the `.modal-switch-btn` / card `onclick="openInitiativeModal('...')"` buttons in `index.html`.
 
 ## Conventions and gotchas
-- Both HTML files load `css/style.css?v=2` (and `index.html` loads `js/main.js?v=2`); bump the `?v=` query when editing those assets so GitHub Pages visitors don't get cached versions.
-- Palette: `--sap-blue: #0A6ED1`, `--sap-navy: #0B192C`; amber denotes As-Is, emerald denotes To-Be/outcomes.
-- Scroll reveals are progressive enhancement: content is visible by default and hidden only when JS adds `.reveal-pending`; keep the `prefers-reduced-motion` guard intact.
+- `index.html` loads `js/main.js?v=3`; bump the `?v=` query when editing it so GitHub Pages visitors don't get a cached version.
+- Palette: Tailwind `sap` (`#0A6ED1`) and `navy` (`#0B192C`) from inline `tailwind.config`; amber denotes As-Is, emerald denotes To-Be/outcomes.
+- Scroll reveals are progressive enhancement: content is visible by default and hidden only when JS adds `opacity-0 translate-y-4`; keep the `prefers-reduced-motion` guard intact.
 - `assets/docs/S4HANA_MDG_Blueprint_Summary.md` is linked with `download` from both pages; `assets/images/ac-logo.svg` is the favicon and avatar.
 
 ## Verify changes

@@ -150,11 +150,11 @@ const INITIATIVES = {
     artifactContent: `
       <div class="space-y-3 text-sm">
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5">
-          <div class="font-semibold text-[#0A6ED1]">US-101: Real-Time Credit Block Alerting</div>
+          <div class="font-semibold text-sap">US-101: Real-Time Credit Block Alerting</div>
           <p class="text-slate-600 mt-1"><strong>As a</strong> Sales Rep, <strong>I want</strong> an automated email/CRM notification within 15 minutes whenever my order hits a credit block, <strong>so that</strong> I can proactively coordinate with the customer and Credit Control.</p>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5">
-          <div class="font-semibold text-[#0A6ED1]">US-102: 24-Hour Escalation Workflow</div>
+          <div class="font-semibold text-sap">US-102: 24-Hour Escalation Workflow</div>
           <p class="text-slate-600 mt-1"><strong>As a</strong> Credit Manager, <strong>I want</strong> blocked orders unreviewed for &gt;24 hours to escalate to my worklist automatically, <strong>so that</strong> SLA breaches on Tier-1 accounts are prevented.</p>
         </div>
       </div>`,
@@ -460,8 +460,8 @@ function renderBRDRows() {
   tbody.innerHTML = filtered.map(req => {
     const isExpanded = expandedBrdId === req.id;
     return `
-      <tr onclick="toggleBrdDetail('${req.id}')" class="cursor-pointer hover:bg-blue-50/40 transition ${isExpanded ? 'bg-blue-50/50' : ''}">
-        <td class="px-4 py-3 font-mono text-xs font-bold text-[#0A6ED1] whitespace-nowrap">${req.id}</td>
+      <tr onclick="toggleBrdDetail('${req.id}')" class="cursor-pointer hover:bg-blue-50/50 transition-colors duration-150 ${isExpanded ? 'bg-blue-50/60' : ''}">
+        <td class="px-4 py-3 font-mono text-xs font-bold text-sap whitespace-nowrap">${req.id}</td>
         <td class="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">${req.category}</td>
         <td class="px-4 py-3 text-slate-600">${req.desc}</td>
         <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${priorityBadgeClass(req.priority)}">${req.priority}</span></td>
@@ -475,11 +475,11 @@ function renderBRDRows() {
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               <div>
                 <div class="font-bold uppercase tracking-wider text-slate-400 text-[10px]">Owning Stakeholder</div>
-                <div class="font-semibold text-[#0B192C] mt-0.5">${req.owner}</div>
+                <div class="font-semibold text-navy mt-0.5">${req.owner}</div>
               </div>
               <div>
                 <div class="font-bold uppercase tracking-wider text-slate-400 text-[10px]">Linked SAP / MDG Object</div>
-                <div class="font-mono font-semibold text-[#0A6ED1] mt-0.5">${req.object}</div>
+                <div class="font-mono font-semibold text-sap mt-0.5">${req.object}</div>
               </div>
               <div>
                 <div class="font-bold uppercase tracking-wider text-slate-400 text-[10px]">Acceptance Criteria</div>
@@ -508,11 +508,9 @@ function initBRDFilters() {
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => {
-        b.classList.remove('bg-[#0A6ED1]', 'text-white', 'border-[#0A6ED1]');
-        b.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+        b.className = 'brd-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border bg-white text-slate-600 border-slate-200 hover:border-sap/50 hover:text-sap active:scale-95 transition-all duration-200';
       });
-      btn.classList.add('bg-[#0A6ED1]', 'text-white', 'border-[#0A6ED1]');
-      btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+      btn.className = 'brd-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border bg-sap text-white border-sap shadow-sm active:scale-95 transition-all duration-200';
       activeBrdPriority = btn.getAttribute('data-filter');
       renderBRDRows();
     });
@@ -582,7 +580,7 @@ const MDG_WORKFLOW_DATA = {
     ]
   },
   tobe: {
-    summary: '<strong>Target To-Be (SAP MDG Hub):</strong> Avg Cycle Time <span class="font-bold text-[#0A6ED1]">&lt; 4 hours</span> • Duplicate Rate <span class="font-bold text-emerald-700">0.8%</span> • Replication <span class="font-bold text-emerald-700">&lt; 60 sec SLA</span>',
+    summary: '<strong>Target To-Be (SAP MDG Hub):</strong> Avg Cycle Time <span class="font-bold text-sap">&lt; 4 hours</span> • Duplicate Rate <span class="font-bold text-emerald-700">0.8%</span> • Replication <span class="font-bold text-emerald-700">&lt; 60 sec SLA</span>',
     steps: [
       {
         step: '1',
@@ -707,8 +705,8 @@ function renderWorkflowExplorer(animateInspector = false) {
 
   if (summaryBar) {
     summaryBar.className = isToBe
-      ? 'mb-5 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl border text-xs bg-blue-50/70 border-blue-200 text-slate-700'
-      : 'mb-5 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl border text-xs bg-amber-50/70 border-amber-200 text-slate-700';
+      ? 'mb-5 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl border text-xs bg-blue-50/70 border-blue-200 text-slate-700 transition-all duration-300'
+      : 'mb-5 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl border text-xs bg-amber-50/70 border-amber-200 text-slate-700 transition-all duration-300';
     summaryBar.innerHTML = `
       <div>${modeData.summary}</div>
       <div class="font-semibold text-slate-600">Stage ${currentWfStep + 1} of ${steps.length}</div>
@@ -718,27 +716,31 @@ function renderWorkflowExplorer(animateInspector = false) {
   if (progressBar) {
     const pct = Math.round(((currentWfStep + 1) / steps.length) * 100);
     progressBar.style.width = `${pct}%`;
-    progressBar.className = `metric-bar-fill h-full rounded-full ${isToBe ? 'bg-[#0A6ED1]' : 'bg-amber-500'}`;
+    progressBar.className = `metric-bar-fill transition-[width] duration-700 ease-out h-full rounded-full ${isToBe ? 'bg-sap' : 'bg-amber-500'}`;
   }
 
   grid.className = isToBe
-    ? 'grid grid-cols-1 md:grid-cols-5 gap-3 mb-5'
-    : 'grid grid-cols-1 md:grid-cols-4 gap-3 mb-5';
+    ? 'grid grid-cols-1 md:grid-cols-5 gap-3 mb-5 transition-all duration-300'
+    : 'grid grid-cols-1 md:grid-cols-4 gap-3 mb-5 transition-all duration-300';
 
   grid.innerHTML = steps.map((s, idx) => {
     const active = idx === currentWfStep;
     const done = idx < currentWfStep;
-    const activeClass = active ? (isToBe ? 'is-active-tobe' : 'is-active-asis') : 'bg-white border-slate-200';
+    const activeClass = active
+      ? (isToBe
+        ? 'bg-sky-50/80 border-sap ring-[3px] ring-sap/15 -translate-y-0.5 shadow-[0_10px_24px_-8px_rgba(10,110,209,0.28)]'
+        : 'bg-amber-50/90 border-amber-500 ring-[3px] ring-amber-500/15 -translate-y-0.5 shadow-[0_10px_24px_-8px_rgba(217,119,6,0.26)]')
+      : 'bg-white border-slate-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md';
     const badgeColor = active || done
-      ? (isToBe ? 'bg-[#0A6ED1] text-white' : 'bg-amber-500 text-white')
+      ? (isToBe ? 'bg-sap text-white' : 'bg-amber-500 text-white')
       : 'bg-slate-100 text-slate-600';
     return `
-      <button type="button" onclick="selectWorkflowStep(${idx})" class="wf-node text-left rounded-xl border p-3.5 cursor-pointer ${activeClass}">
+      <button type="button" onclick="selectWorkflowStep(${idx})" class="wf-node text-left rounded-2xl border p-3.5 cursor-pointer transition-all duration-300 active:scale-95 ${activeClass}">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center ${badgeColor}">${done ? '✓' : s.step}</span>
-          <span class="text-[10px] font-bold uppercase tracking-wider ${active ? (isToBe ? 'text-[#0A6ED1]' : 'text-amber-700') : 'text-slate-400'}">${s.sla}</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider ${active ? (isToBe ? 'text-sap' : 'text-amber-700') : 'text-slate-400'}">${s.sla}</span>
         </div>
-        <div class="text-xs sm:text-sm font-bold text-[#0B192C]">${s.short}</div>
+        <div class="text-xs sm:text-sm font-bold text-navy">${s.short}</div>
         <div class="text-[11px] text-slate-500 mt-0.5 truncate">${s.role}</div>
       </button>
     `;
@@ -750,11 +752,11 @@ function renderWorkflowExplorer(animateInspector = false) {
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isToBe ? 'bg-blue-50 text-[#0A6ED1]' : 'bg-amber-50 text-amber-700'}">Stage ${s.step} • ${isToBe ? 'SAP MDG To-Be' : 'Legacy As-Is'}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isToBe ? 'bg-blue-50 text-sap' : 'bg-amber-50 text-amber-700'}">Stage ${s.step} • ${isToBe ? 'SAP MDG To-Be' : 'Legacy As-Is'}</span>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${s.sla}</span>
             <span class="font-mono text-[11px] font-semibold text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded">${s.tcode}</span>
           </div>
-          <h4 class="text-base sm:text-lg font-extrabold text-[#0B192C] mt-2">${s.title}</h4>
+          <h4 class="text-base sm:text-lg font-extrabold text-navy mt-2">${s.title}</h4>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="stepWorkflow(-1)" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">← Prev</button>
@@ -766,7 +768,7 @@ function renderWorkflowExplorer(animateInspector = false) {
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
           <div class="font-bold uppercase tracking-wider text-slate-700 text-[10px] mb-1.5">${isToBe ? 'Checks &amp; Validations' : 'Current Gaps'}</div>
           <ul class="space-y-1.5 text-slate-600">
-            ${s.checks.map(c => `<li class="flex items-start gap-1.5"><span class="${isToBe ? 'text-[#0A6ED1]' : 'text-amber-600'} font-bold">•</span><span>${c}</span></li>`).join('')}
+            ${s.checks.map(c => `<li class="flex items-start gap-1.5"><span class="${isToBe ? 'text-sap' : 'text-amber-600'} font-bold">•</span><span>${c}</span></li>`).join('')}
           </ul>
         </div>
         <div class="bg-rose-50/50 border border-rose-100 rounded-xl p-3.5">
@@ -776,17 +778,17 @@ function renderWorkflowExplorer(animateInspector = false) {
         <div class="bg-emerald-50/50 border border-emerald-100 rounded-xl p-3.5">
           <div class="font-bold uppercase tracking-wider text-emerald-700 text-[10px] mb-1.5">Stage Output &amp; Owner</div>
           <p class="text-slate-700 leading-relaxed mb-2">${s.output}</p>
-          <div class="text-[11px] font-semibold text-[#0B192C]">Owner: <span class="text-slate-600 font-medium">${s.role}</span></div>
+          <div class="text-[11px] font-semibold text-navy">Owner: <span class="text-slate-600 font-medium">${s.role}</span></div>
         </div>
       </div>
     `;
   };
 
   if (animateInspector) {
-    inspector.classList.add('is-swapping');
+    inspector.classList.add('opacity-0', 'translate-y-2');
     setTimeout(() => {
       updateContent();
-      requestAnimationFrame(() => inspector.classList.remove('is-swapping'));
+      requestAnimationFrame(() => inspector.classList.remove('opacity-0', 'translate-y-2'));
     }, 120);
   } else {
     updateContent();
@@ -802,12 +804,13 @@ function setProcessView(view) {
   const asIsBtn = document.getElementById('btn-asis');
   const toBeBtn = document.getElementById('btn-tobe');
   if (asIsBtn && toBeBtn) {
+    const base = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold active:scale-95 transition-all duration-200';
     if (currentWfMode === 'asis') {
-      asIsBtn.className = 'px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-amber-500 text-white shadow-sm transition';
-      toBeBtn.className = 'px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition';
+      asIsBtn.className = `${base} bg-amber-500 text-white shadow-sm`;
+      toBeBtn.className = `${base} text-slate-600 hover:bg-slate-100`;
     } else {
-      toBeBtn.className = 'px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-[#0A6ED1] text-white shadow-sm transition';
-      asIsBtn.className = 'px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition';
+      toBeBtn.className = `${base} bg-sap text-white shadow-sm`;
+      asIsBtn.className = `${base} text-slate-600 hover:bg-slate-100`;
     }
   }
   renderWorkflowExplorer(true);
@@ -926,12 +929,12 @@ function runDedupCheck() {
     <div>
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${badgeClass}">BRF+ Verdict: ${verdict}</span>
-        <span class="font-mono text-xs font-bold text-slate-600">Composite Match: <strong class="text-[#0B192C] text-sm">${best.score}%</strong></span>
+        <span class="font-mono text-xs font-bold text-slate-600">Composite Match: <strong class="text-navy text-sm">${best.score}%</strong></span>
       </div>
       <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mb-4">
-        <div class="metric-bar-fill h-full ${barClass} rounded-full" style="width: ${best.score}%;"></div>
+        <div class="metric-bar-fill transition-[width] duration-700 ease-out h-full ${barClass} rounded-full" style="width: ${best.score}%;"></div>
       </div>
-      <h4 class="text-sm font-bold text-[#0B192C]">${headline}</h4>
+      <h4 class="text-sm font-bold text-navy">${headline}</h4>
       <p class="text-xs text-slate-600 mt-1 leading-relaxed">${detail}</p>
     </div>
 
@@ -939,9 +942,9 @@ function runDedupCheck() {
       <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Closest Golden Record in BUT000</div>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div>
-          <span class="font-mono font-bold text-[#0A6ED1]">${best.rec.bpId}</span>
+          <span class="font-mono font-bold text-sap">${best.rec.bpId}</span>
           <span class="text-slate-400 mx-1">•</span>
-          <strong class="text-[#0B192C]">${best.rec.name}</strong>
+          <strong class="text-navy">${best.rec.name}</strong>
           <div class="text-[11px] text-slate-500 mt-0.5">${best.rec.city} • <span class="font-mono">${best.rec.taxId}</span> • ${best.rec.role}</div>
         </div>
         <div class="flex gap-1.5 shrink-0 font-mono text-[10px]">
@@ -981,12 +984,12 @@ function renderCutover() {
   if (pctEl) pctEl.textContent = `${pct}% Ready (${doneCount}/${cutoverState.length})`;
   if (barEl) {
     barEl.style.width = `${pct}%`;
-    barEl.className = `metric-bar-fill h-full rounded-full ${pct === 100 ? 'bg-emerald-500' : 'bg-[#0A6ED1]'}`;
+    barEl.className = `metric-bar-fill transition-[width] duration-700 ease-out h-full rounded-full ${pct === 100 ? 'bg-emerald-500' : 'bg-sap'}`;
   }
 
   listEl.innerHTML = cutoverState.map((t, i) => `
-    <label class="flex items-start gap-2.5 px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#0A6ED1] cursor-pointer transition">
-      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleCutover(${i})" class="mt-0.5 accent-[#0A6ED1] rounded" />
+    <label class="flex items-start gap-2.5 px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-sap cursor-pointer transition">
+      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleCutover(${i})" class="mt-0.5 accent-sap rounded" />
       <span class="${t.done ? 'line-through text-slate-400' : 'text-slate-700 font-medium'} leading-snug">${t.label}</span>
     </label>
   `).join('');
@@ -1012,9 +1015,9 @@ function filterMapping(target) {
   const rows = document.querySelectorAll('#mapping-table tbody tr');
   btns.forEach(b => {
     if (b.getAttribute('data-map') === target) {
-      b.className = 'map-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#0B192C] text-white transition';
+      b.className = 'map-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-navy text-white shadow-sm active:scale-95 transition-all duration-200';
     } else {
-      b.className = 'map-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-[#0A6ED1] transition';
+      b.className = 'map-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-sap hover:text-sap active:scale-95 transition-all duration-200';
     }
   });
   rows.forEach(r => {
@@ -1026,7 +1029,16 @@ function filterMapping(target) {
 // UAT Smooth Grid-Rows Accordion
 function toggleAccordion(btn) {
   const item = btn.closest('.accordion-item');
-  if (item) item.classList.toggle('is-open');
+  if (!item) return;
+  const body = item.querySelector('.accordion-body');
+  const icon = item.querySelector('.acc-icon');
+  if (!body) return;
+  const isOpen = body.classList.toggle('grid-rows-[1fr]');
+  body.classList.toggle('grid-rows-[0fr]', !isOpen);
+  if (icon) {
+    icon.classList.toggle('rotate-180', isOpen);
+    icon.classList.toggle('rotate-0', !isOpen);
+  }
 }
 
 // ============================================================
@@ -1042,9 +1054,9 @@ function initCapabilityFilter() {
     btn.addEventListener('click', () => {
       const target = btn.getAttribute('data-cap-filter');
       btns.forEach(b => {
-        b.className = 'cap-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-[#0A6ED1] transition';
+        b.className = 'cap-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:border-sap hover:text-sap active:scale-95 transition-all duration-200';
       });
-      btn.className = 'cap-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0B192C] text-white transition';
+      btn.className = 'cap-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy text-white shadow-sm active:scale-95 transition-all duration-200';
 
       cards.forEach(card => {
         const match = target === 'All' || card.getAttribute('data-cap') === target;
@@ -1070,7 +1082,12 @@ function initScrollEffects() {
       progress.style.width = `${pct}%`;
     }
     if (backTop) {
-      backTop.classList.toggle('is-visible', scrollTop > 420);
+      backTop.classList.toggle('opacity-100', scrollTop > 420);
+      backTop.classList.toggle('translate-y-0', scrollTop > 420);
+      backTop.classList.toggle('pointer-events-auto', scrollTop > 420);
+      backTop.classList.toggle('opacity-0', scrollTop <= 420);
+      backTop.classList.toggle('translate-y-3', scrollTop <= 420);
+      backTop.classList.toggle('pointer-events-none', scrollTop <= 420);
     }
 
     if (navLinks.length && sections.length) {
@@ -1081,7 +1098,15 @@ function initScrollEffects() {
         }
       }
       navLinks.forEach(link => {
-        link.classList.toggle('is-active', link.getAttribute('data-nav') === current);
+        const active = link.getAttribute('data-nav') === current;
+        link.classList.toggle('text-sap', active);
+        if (active) {
+          link.classList.add('after:scale-x-100');
+          link.classList.remove('after:scale-x-0');
+        } else {
+          link.classList.remove('after:scale-x-100');
+          link.classList.add('after:scale-x-0');
+        }
       });
     }
   }
@@ -1096,13 +1121,15 @@ function initMobileMenu() {
   if (!btn || !menu) return;
 
   btn.addEventListener('click', () => {
-    const isOpen = menu.classList.toggle('is-open');
+    const isOpen = menu.classList.toggle('grid-rows-[1fr]');
+    menu.classList.toggle('grid-rows-[0fr]', !isOpen);
     btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
 
   menu.querySelectorAll('.mobile-nav-link').forEach(link => {
     link.addEventListener('click', () => {
-      menu.classList.remove('is-open');
+      menu.classList.add('grid-rows-[0fr]');
+      menu.classList.remove('grid-rows-[1fr]');
       btn.setAttribute('aria-expanded', 'false');
     });
   });
@@ -1140,14 +1167,14 @@ function initRevealAndCounters() {
   counters.forEach(animateCounter);
 
   if (!('IntersectionObserver' in window) || prefersReduced) {
-    reveals.forEach(el => el.classList.add('is-revealed'));
+    reveals.forEach(el => el.classList.remove('opacity-0', 'translate-y-4'));
     metricBars.forEach(fillBar);
     return;
   }
 
   const revealElement = (el) => {
-    el.classList.remove('reveal-pending');
-    el.classList.add('is-revealed');
+    el.classList.remove('opacity-0', 'translate-y-4');
+    el.classList.add('opacity-100', 'translate-y-0');
     el.querySelectorAll('.metric-bar-fill[data-width]').forEach(fillBar);
   };
 
@@ -1158,7 +1185,8 @@ function initRevealAndCounters() {
     if (rect.top <= window.innerHeight + 60) {
       revealElement(el);
     } else {
-      el.classList.add('reveal-pending');
+      el.classList.add('opacity-0', 'translate-y-4');
+      el.classList.remove('opacity-100', 'translate-y-0');
       pending.push(el);
     }
   });
@@ -1216,11 +1244,11 @@ function updateModalSwitcher(key) {
   document.querySelectorAll('.modal-switch-btn').forEach(btn => {
     const isMobile = btn.classList.contains('whitespace-nowrap');
     const base = isMobile
-      ? 'modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition'
-      : 'modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold transition';
+      ? 'modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap active:scale-95 transition-all duration-200'
+      : 'modal-switch-btn px-3 py-1 rounded-full text-xs font-semibold active:scale-95 transition-all duration-200';
 
     if (btn.getAttribute('data-init') === key) {
-      btn.className = `${base} bg-[#0A6ED1] text-white shadow-sm`;
+      btn.className = `${base} bg-sap text-white shadow-sm`;
     } else {
       btn.className = `${base} bg-slate-100 text-slate-600 hover:bg-slate-200`;
     }
@@ -1254,7 +1282,7 @@ function buildInitiativeMarkup(data) {
       ${data.overview.map(item => `
         <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3">
           <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${item.label}</div>
-          <div class="text-xs sm:text-sm font-bold text-[#0B192C] mt-0.5 leading-snug">${item.value}</div>
+          <div class="text-xs sm:text-sm font-bold text-navy mt-0.5 leading-snug">${item.value}</div>
         </div>
       `).join('')}
     </div>
@@ -1262,7 +1290,7 @@ function buildInitiativeMarkup(data) {
     <!-- Real-World Scenario & Key Challenges -->
     <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 mb-6">
       <div class="lg:col-span-2 bg-blue-50/70 border border-blue-100 rounded-xl p-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-[#0A6ED1] mb-1.5">Real-World Case Study Scenario</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-sap mb-1.5">Real-World Case Study Scenario</div>
         <p class="text-sm text-slate-700 leading-relaxed">${data.scenario}</p>
       </div>
       <div class="lg:col-span-3 bg-amber-50/60 border border-amber-100 rounded-xl p-4">
@@ -1282,7 +1310,7 @@ function buildInitiativeMarkup(data) {
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-7">
       ${data.kpis.map(k => `
         <div class="bg-white border border-slate-200 rounded-xl p-3.5 text-center shadow-sm">
-          <div class="text-2xl font-extrabold text-[#0B192C]">${k.value}</div>
+          <div class="text-2xl font-extrabold text-navy">${k.value}</div>
           <div class="text-xs font-semibold text-slate-700 mt-0.5">${k.label}</div>
           <div class="text-[11px] text-slate-500 mt-0.5">${k.note}</div>
         </div>
@@ -1297,10 +1325,10 @@ function buildInitiativeMarkup(data) {
         ${data.architecture.flow.map((node, i) => `
           <div class="relative bg-slate-50 border border-slate-200 rounded-xl p-3.5">
             <div class="flex items-center justify-between mb-1.5">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#0B192C] text-white text-xs font-bold">${node.step}</span>
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-navy text-white text-xs font-bold">${node.step}</span>
               ${i < data.architecture.flow.length - 1 ? '<span class="hidden lg:inline text-slate-300 font-bold text-sm">→</span>' : '<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Output</span>'}
             </div>
-            <div class="text-xs font-bold text-[#0A6ED1]">${node.system}</div>
+            <div class="text-xs font-bold text-sap">${node.system}</div>
             <p class="text-xs text-slate-600 mt-1 leading-relaxed">${node.detail}</p>
           </div>
         `).join('')}
@@ -1311,7 +1339,7 @@ function buildInitiativeMarkup(data) {
     <h4 class="text-sm font-bold uppercase tracking-wider text-slate-800 mb-3">End-to-End Implementation Matrix</h4>
     <div class="overflow-x-auto border border-slate-200 rounded-xl mb-7">
       <table class="w-full text-left text-xs md:text-sm">
-        <thead class="bg-[#0B192C] text-white">
+        <thead class="bg-navy text-white">
           <tr>
             <th class="px-3.5 py-2.5 font-semibold">Phase</th>
             <th class="px-3.5 py-2.5 font-semibold">Key Activity</th>
@@ -1324,7 +1352,7 @@ function buildInitiativeMarkup(data) {
         <tbody class="divide-y divide-slate-200">
           ${data.matrix.map(m => `
             <tr class="hover:bg-slate-50">
-              <td class="px-3.5 py-2.5 font-semibold text-[#0A6ED1] whitespace-nowrap">${m.phase}</td>
+              <td class="px-3.5 py-2.5 font-semibold text-sap whitespace-nowrap">${m.phase}</td>
               <td class="px-3.5 py-2.5 text-slate-800">${m.activity}</td>
               <td class="px-3.5 py-2.5 font-mono text-xs text-slate-600">${m.object}</td>
               <td class="px-3.5 py-2.5 text-slate-600">${m.owner}</td>
@@ -1341,7 +1369,7 @@ function buildInitiativeMarkup(data) {
       <h4 class="text-sm font-bold uppercase tracking-wider text-slate-800">Implementation Workflow Comparison</h4>
       <div class="inline-flex bg-slate-100 p-1 rounded-lg">
         <button id="modal-flow-asis" onclick="toggleModalFlow('${data.id}', 'asis')" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 transition">As-Is (Manual)</button>
-        <button id="modal-flow-tobe" onclick="toggleModalFlow('${data.id}', 'tobe')" class="px-3 py-1 rounded-md text-xs font-semibold bg-[#0A6ED1] text-white shadow-sm transition">To-Be (Automated)</button>
+        <button id="modal-flow-tobe" onclick="toggleModalFlow('${data.id}', 'tobe')" class="px-3 py-1 rounded-md text-xs font-semibold bg-sap text-white shadow-sm transition">To-Be (Automated)</button>
       </div>
     </div>
     <div id="modal-flow-list" class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-7 space-y-2.5">
@@ -1358,10 +1386,10 @@ function buildInitiativeMarkup(data) {
       ${data.uatHighlights.map(uat => `
         <div class="bg-white border border-slate-200 rounded-xl p-4">
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="font-mono text-[11px] font-bold text-[#0A6ED1]">${uat.id}</span>
+            <span class="font-mono text-[11px] font-bold text-sap">${uat.id}</span>
             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/70">${uat.status}</span>
           </div>
-          <div class="text-xs font-bold text-[#0B192C] mb-1">${uat.title}</div>
+          <div class="text-xs font-bold text-navy mb-1">${uat.title}</div>
           <p class="text-xs text-slate-600 leading-relaxed">${uat.expected}</p>
         </div>
       `).join('')}
@@ -1434,14 +1462,14 @@ function openInitiativeModal(key) {
     if (key === activeInitiativeKey) return;
     if (modalSwitchTimer) clearTimeout(modalSwitchTimer);
 
-    body.classList.add('is-swapping');
-    if (headerMeta) headerMeta.classList.add('is-swapping');
+    body.classList.add('opacity-0', 'translate-y-2');
+    if (headerMeta) headerMeta.classList.add('opacity-0', 'translate-y-1');
 
     modalSwitchTimer = setTimeout(() => {
       populateModal(key);
       requestAnimationFrame(() => {
-        body.classList.remove('is-swapping');
-        if (headerMeta) headerMeta.classList.remove('is-swapping');
+        body.classList.remove('opacity-0', 'translate-y-2');
+        if (headerMeta) headerMeta.classList.remove('opacity-0', 'translate-y-1');
       });
       modalSwitchTimer = null;
     }, 150);
@@ -1454,15 +1482,17 @@ function openInitiativeModal(key) {
     lockBodyScroll();
   }
 
+  const panel = document.getElementById('modal-panel');
   populateModal(key);
   modal.classList.remove('hidden', 'is-closing');
-  body.classList.remove('is-swapping');
-  if (headerMeta) headerMeta.classList.remove('is-swapping');
+  body.classList.remove('opacity-0', 'translate-y-2');
+  if (headerMeta) headerMeta.classList.remove('opacity-0', 'translate-y-1');
 
   // Force next-frame paint so CSS transition runs smoothly every time
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      modal.classList.add('is-open');
+      modal.classList.add('opacity-100', 'pointer-events-auto');
+      if (panel) panel.classList.add('opacity-100', 'translate-y-0', 'scale-100');
     });
   });
 
@@ -1470,9 +1500,9 @@ function openInitiativeModal(key) {
 }
 
 function renderFlowItems(items, type) {
-  const color = type === 'tobe' ? 'bg-[#0A6ED1]' : 'bg-amber-500';
+  const color = type === 'tobe' ? 'bg-sap' : 'bg-amber-500';
   return items.map((step, i) => `
-    <div class="modal-flow-animate flex items-start gap-3 text-sm text-slate-700" style="animation-delay: ${i * 35}ms">
+    <div class="animate-fade-up motion-reduce:animate-none flex items-start gap-3 text-sm text-slate-700" style="animation-delay: ${i * 35}ms">
       <span class="w-6 h-6 rounded-full ${color} text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
       <span class="leading-relaxed">${step}</span>
     </div>
@@ -1487,14 +1517,15 @@ function toggleModalFlow(key, type) {
   const btnToBe = document.getElementById('modal-flow-tobe');
   if (!list || !btnAsIs || !btnToBe) return;
 
+  const base = 'px-3 py-1 rounded-lg text-xs font-semibold active:scale-95 transition-all duration-200';
   if (type === 'asis') {
     list.innerHTML = renderFlowItems(data.asIs, 'asis');
-    btnAsIs.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-amber-500 text-white shadow-sm transition';
-    btnToBe.className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-600 transition';
+    btnAsIs.className = `${base} bg-amber-500 text-white shadow-sm`;
+    btnToBe.className = `${base} text-slate-600 hover:bg-slate-100`;
   } else {
     list.innerHTML = renderFlowItems(data.toBe, 'tobe');
-    btnToBe.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-[#0A6ED1] text-white shadow-sm transition';
-    btnAsIs.className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-600 transition';
+    btnToBe.className = `${base} bg-sap text-white shadow-sm`;
+    btnAsIs.className = `${base} text-slate-600 hover:bg-slate-100`;
   }
 }
 
@@ -1507,8 +1538,10 @@ function closeInitiativeModal() {
     modalSwitchTimer = null;
   }
 
-  modal.classList.remove('is-open');
+  const panel = document.getElementById('modal-panel');
+  modal.classList.remove('opacity-100', 'pointer-events-auto');
   modal.classList.add('is-closing');
+  if (panel) panel.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
 
   modalCloseTimer = setTimeout(() => {
     modal.classList.add('hidden');
@@ -1522,7 +1555,7 @@ function closeInitiativeModal() {
       lastFocusedElement.focus();
       lastFocusedElement = null;
     }
-  }, 240);
+  }, 300);
 }
 
 document.addEventListener('keydown', (e) => {
