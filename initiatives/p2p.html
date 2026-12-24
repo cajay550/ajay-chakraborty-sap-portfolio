@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procure-to-Pay (P2P) | Ajay Chakraborty — SAP Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind.config.js?v=1"></script>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/ac-logo.svg" />
+</head>
+<body data-initiative="p2p" class="bg-[#F6F9FD] font-sans text-slate-800 antialiased selection:bg-sap/20 selection:text-navy">
+
+  <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 h-[3px] w-0 z-[60] bg-gradient-to-r from-sap via-sky-400 to-sap pointer-events-none transition-[width] duration-75 ease-linear"></div>
+
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_1px_24px_-16px_rgba(11,25,44,0.35)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3 shrink-0 group">
+        <img src="../assets/images/ac-logo.svg" alt="AC Logo" class="w-9 h-9 rounded-xl shadow-sm ring-1 ring-sap/15 group-hover:scale-105 transition-transform duration-300" />
+        <div>
+          <div class="text-sm font-extrabold text-navy leading-tight">Ajay Chakraborty</div>
+          <div class="text-[11px] font-medium text-sap">ERP &amp; CRM Specialist • SAP</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="../index.html" class="hover:text-sap transition-colors duration-200">Portfolio</a>
+        <a href="../index.html#capabilities" class="hover:text-sap transition-colors duration-200">Capabilities</a>
+        <a href="../index.html#case-study" class="hover:text-sap transition-colors duration-200">MDG Case Study</a>
+        <a href="../index.html#initiatives" class="text-sap">Initiatives</a>
+        <a href="../about.html" class="hover:text-sap transition-colors duration-200">About</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="../about.html#contact" data-squash class="magnetic px-4 py-2 rounded-xl bg-gradient-to-r from-sap to-sky-500 hover:brightness-110 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-md shadow-sap/20 transition-all duration-300 ease-spring">Contact Me</a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleInitiativeMobileMenu()" data-squash class="md:hidden w-9 h-9 rounded-xl border border-slate-200 bg-white text-slate-700 flex items-center justify-center hover:bg-slate-50 active:scale-95 transition-all duration-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden grid grid-rows-[0fr] bg-white border-t border-slate-100 transition-[grid-template-rows] duration-300 ease-smooth">
+      <div class="overflow-hidden">
+        <nav class="px-4 py-3 flex flex-col gap-1 text-sm font-semibold text-slate-700">
+          <a href="../index.html" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-sap transition-colors">Portfolio</a>
+          <a href="../index.html#capabilities" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-sap transition-colors">Capabilities</a>
+          <a href="../index.html#case-study" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-sap transition-colors">MDG Case Study</a>
+          <a href="../index.html#initiatives" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-sap transition-colors">Initiatives</a>
+          <a href="../about.html" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-sap transition-colors">About</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <nav id="initiative-subnav" data-glide-group data-glide-class="bg-sap" aria-label="Initiative sections" class="sticky top-16 z-30 bg-white/90 backdrop-blur-xl border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden py-2">
+      <a href="#overview" data-glide-btn data-section="overview" data-active="true" data-squash="x" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 hover:text-sap">Overview</a>
+      <a href="#kpis" data-glide-btn data-section="kpis" data-active="false" data-squash="x" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 hover:text-sap">KPIs</a>
+      <a href="#context" data-glide-btn data-section="context" data-active="false" data-squash="x" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 hover:text-sap">Context</a>
+      <a href="#architecture" data-glide-btn data-section="architecture" data-active="false" data-squash="x" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 hover:text-sap">Architecture</a>
+      <a href="#matrix" data-glide-btn data-section="matrix" data-active="false" data-squash="x" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 hover:text-sap">Matrix</a>
+      <a href="#workflow" data-glide-btn data-section="workflow" data-active="false" data-squash="x" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 hover:text-sap">Workflow</a>
+      <a href="#artifact" data-glide-btn data-section="artifact" data-active="false" data-squash="x" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 hover:text-sap">Artifact</a>
+      <a href="#uat" data-glide-btn data-section="uat" data-active="false" data-squash="x" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 hover:text-sap">UAT</a>
+      <a href="#risks" data-glide-btn data-section="risks" data-active="false" data-squash="x" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 hover:text-sap">Risks</a>
+      <a href="#skills" data-glide-btn data-section="skills" data-active="false" data-squash="x" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 hover:text-sap">Skills</a>
+    </div>
+  </nav>
+
+  <main id="initiative-content"></main>
+
+  <footer class="bg-navy text-slate-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+        <a id="initiative-prev" href="inv.html" data-squash class="group bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-4 transition-all duration-300">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">← Previous Initiative</div>
+          <div id="initiative-prev-label" class="text-sm font-bold text-white mt-1 group-hover:text-sky-300 transition-colors">Inventory KPI</div>
+        </a>
+        <a href="../index.html#initiatives" data-squash class="flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-semibold text-sky-300 transition-all duration-300">
+          All Initiatives
+        </a>
+        <a id="initiative-next" href="o2c.html" data-squash class="group bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-4 text-right transition-all duration-300">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Next Initiative →</div>
+          <div id="initiative-next-label" class="text-sm font-bold text-white mt-1 group-hover:text-sky-300 transition-colors">O2C</div>
+        </a>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm border-t border-white/10 pt-6">
+        <div>© 2026 <strong class="text-white">Ajay Chakraborty</strong> — ERP &amp; CRM Solutions Specialist (SAP)</div>
+        <div class="flex items-center gap-5">
+          <a href="../about.html" class="hover:text-white transition-colors">About &amp; Experience</a>
+          <a href="../index.html#case-study" class="hover:text-white transition-colors">MDG Case Study</a>
+          <a href="../about.html#contact" class="hover:text-white transition-colors">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" data-squash class="magnetic fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-navy/90 hover:bg-sap text-white shadow-lg shadow-navy/25 backdrop-blur-sm ring-1 ring-white/10 opacity-0 translate-y-3 pointer-events-none flex items-center justify-center transition-all duration-300 ease-spring active:scale-95">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <script src="../js/initiatives-data.js?v=1"></script>
+  <script src="../js/motion.js?v=1"></script>
+  <script src="../js/initiative-page.js?v=1"></script>
+</body>
+</html>
