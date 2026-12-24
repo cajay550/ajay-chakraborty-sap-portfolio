@@ -12,6 +12,11 @@ ajay-chakraborty-sap-portfolio/
 │   ├── o2c.html        # Dedicated Order-to-Cash blueprint page
 │   ├── sf.html         # Dedicated SuccessFactors Onboarding blueprint page
 │   └── inv.html        # Dedicated Inventory KPI blueprint page
+├── crm/                # Standalone interactive CRM sandbox sub-site (12 scenarios)
+│   ├── index.html      # CRM Lifecycle Explorer entrypoint
+│   └── js/
+│       ├── crm-data.js # Seeded simulated demo dataset + scenario definitions
+│       └── crm-app.js  # Interactive workflow simulators & global handlers
 ├── js/
 │   ├── tailwind.config.js  # Shared Tailwind theme, colors, easing & keyframes
 │   ├── motion.js           # Squash, magnetic buttons, pill glide, origin-aware menus & parallax
@@ -25,7 +30,7 @@ ajay-chakraborty-sap-portfolio/
 ```
 
 ## How to Run Locally
-Simply open `index.html` in any modern web browser—no build step or server required. Dedicated initiative pages live in `initiatives/` and link back to the portfolio via relative `../` paths.
+Simply open `index.html` in any modern web browser—no build step or server required. Dedicated initiative pages live in `initiatives/` and the interactive CRM sandbox in `crm/`; both link back via relative `../` paths.
 
 ## How to Deploy on GitHub Pages
 1. Create a new GitHub repository (e.g., `sap-portfolio`).

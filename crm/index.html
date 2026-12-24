@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive CRM Sandbox | Ajay Chakraborty — SAP Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/tailwind.config.js?v=1"></script>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/ac-logo.svg" />
+</head>
+<body class="bg-[#F6F9FD] font-sans text-slate-800 antialiased selection:bg-sap/20 selection:text-navy">
+
+  <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 h-[3px] w-0 z-[60] bg-gradient-to-r from-sap via-sky-400 to-sap pointer-events-none transition-[width] duration-75 ease-linear"></div>
+  <div id="crm-toast-root" class="fixed bottom-5 left-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_1px_24px_-16px_rgba(11,25,44,0.35)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3 shrink-0 group">
+        <img src="../assets/images/ac-logo.svg" alt="AC Logo" class="w-9 h-9 rounded-xl shadow-sm ring-1 ring-sap/15 group-hover:scale-105 transition-transform duration-300" />
+        <div>
+          <div class="text-sm font-extrabold text-navy leading-tight">Ajay Chakraborty</div>
+          <div class="text-[11px] font-medium text-sap">ERP &amp; CRM Specialist • SAP</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="../index.html" class="hover:text-sap transition-colors duration-200">Portfolio</a>
+        <a href="../index.html#case-study" class="hover:text-sap transition-colors duration-200">MDG Case Study</a>
+        <a href="../index.html#initiatives" class="hover:text-sap transition-colors duration-200">Initiatives</a>
+        <a href="index.html" class="text-sap">CRM Sandbox</a>
+        <a href="../about.html" class="hover:text-sap transition-colors duration-200">About</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="../index.html#initiatives" data-squash class="magnetic px-4 py-2 rounded-xl bg-gradient-to-r from-sap to-sky-500 hover:brightness-110 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-md shadow-sap/20 transition-all duration-300 ease-spring">← Portfolio</a>
+        <button id="crm-mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="crmToggleMobileMenu()" data-squash class="md:hidden w-9 h-9 rounded-xl border border-slate-200 bg-white text-slate-700 flex items-center justify-center hover:bg-slate-50 active:scale-95 transition-all duration-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="crm-mobile-menu" class="md:hidden grid grid-rows-[0fr] bg-white border-t border-slate-100 transition-[grid-template-rows] duration-300 ease-smooth">
+      <div class="overflow-hidden">
+        <nav class="px-4 py-3 flex flex-col gap-1 text-sm font-semibold text-slate-700">
+          <a href="../index.html" class="px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-sap transition-colors">Portfolio</a>
+          <a href="../index.html#case-study" class="px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-sap transition-colors">MDG Case Study</a>
+          <a href="../index.html#initiatives" class="px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-sap transition-colors">Initiatives</a>
+          <a href="index.html" class="px-3 py-2 rounded-lg text-sap">CRM Sandbox</a>
+          <a href="../about.html" class="px-3 py-2 rounded-lg hover:bg-slate-50 hover:text-sap transition-colors">About</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="relative overflow-hidden bg-navy text-white">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:44px_44px]"></div>
+    <div data-parallax="0.08" aria-hidden="true" class="pointer-events-none absolute -top-24 right-[-5rem] w-[34rem] h-[34rem] rounded-full bg-sap/25 blur-3xl animate-float-orb motion-reduce:animate-none"></div>
+    <div data-parallax="0.05" aria-hidden="true" class="pointer-events-none absolute bottom-[-12rem] left-[-8rem] w-[28rem] h-[28rem] rounded-full bg-sky-400/10 blur-3xl animate-float-orb [animation-delay:-4s] motion-reduce:animate-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-5">
+        <a href="../index.html" class="hover:text-white transition-colors">Portfolio</a><span>/</span><span class="text-sky-300 font-semibold">CRM Sandbox</span>
+      </nav>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-sky-300 mb-5 animate-fade-up motion-reduce:animate-none">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot motion-reduce:animate-none"></span>
+        Interactive CRM Sandbox • 12 Major Lifecycle Scenarios
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] max-w-4xl animate-fade-up motion-reduce:animate-none">CRM Lifecycle Explorer</h1>
+      <p class="mt-5 text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl">
+        A client-side simulated CRM workspace covering lead-to-cash, service, marketing, partner channel, analytics, and data governance. Every action mutates a shared dataset and recalculates live KPIs.
+      </p>
+      <p class="mt-3 text-xs text-slate-400 italic">Vendor-neutral processes, SAP-styled interface • All figures are simulated demo data.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#crm-workspace" data-squash class="magnetic ripple-btn relative overflow-hidden group px-5 py-3 rounded-xl bg-gradient-to-r from-sap to-sky-500 hover:brightness-110 active:scale-95 text-white text-sm font-semibold shadow-lg shadow-black/20 transition-all duration-300 ease-spring inline-flex items-center gap-2">
+          <span>Open Lead Management</span><span class="group-hover:translate-y-1 transition-transform">↓</span>
+        </a>
+        <button type="button" onclick="crmResetSandbox()" data-squash class="magnetic px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white text-sm font-semibold border border-white/20 transition-all duration-300 ease-spring">Reset Demo Data</button>
+        <a href="../assets/docs/S4HANA_MDG_Blueprint_Summary.md" download data-squash class="px-5 py-3 rounded-xl bg-transparent hover:bg-white/10 active:scale-95 text-sky-300 text-sm font-semibold border border-sky-400/40 transition-all duration-200">Download MDG Brief</a>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="CRM scenarios" class="sticky top-16 z-30 bg-white/90 backdrop-blur-xl border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="crm-scenario-pills" data-glide-group data-glide-class="bg-sap" data-glide-shape="pill" class="relative flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden py-2">
+      <button type="button" data-crm-scenario="leads" data-glide-btn data-active="true" data-squash="x" class="shrink-0 relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold text-white transition-colors duration-200 hover:text-sap">Lead Management</button>
+      <button type="button" data-crm-scenario="pipeline" data-glide-btn data-active="false" data-squash="x" class="shrink-0 relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 transition-colors duration-200 hover:text-sap">Pipeline &amp; Forecast</button>
+      <button type="button" data-crm-scenario="quotes" data-glide-btn data-active="false" data-squash="x" class="shrink-0 relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 transition-colors duration-200 hover:text-sap">Quote / CPQ</button>
+      <button type="button" data-crm-scenario="orders" data-glide-btn data-active="false" data-squash="x" class="shrink-0 relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 transition-colors duration-200 hover:text-sap">Orders &amp; Fulfillment</button>
+      <button type="button" data-crm-scenario="credit" data-glide-btn data-active="false" data-squash="x" class="shrink-0 relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 transition-colors duration-200 hover:text-sap">Credit &amp; Blocks</button>
+      <button type="button" data-crm-scenario="customer360" data-glide-btn data-active="false" data-squash="x" class="shrink-0 relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 transition-colors duration-200 hover:text-sap">Customer 360</button>
+      <button type="button" data-crm-scenario="cases" data-glide-btn data-active="false" data-squash="x" class="shrink-0 relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 transition-colors duration-200 hover:text-sap">Service Cases</button>
+      <button type="button" data-crm-scenario="campaigns" data-glide-btn data-active="false" data-squash="x" class="shrink-0 relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 transition-colors duration-200 hover:text-sap">Campaigns &amp; ROI</button>
+      <button type="button" data-crm-scenario="onboarding" data-glide-btn data-active="false" data-squash="x" class="shrink-0 relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 transition-colors duration-200 hover:text-sap">Onboarding &amp; Retention</button>
+      <button type="button" data-crm-scenario="partners" data-glide-btn data-active="false" data-squash="x" class="shrink-0 relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 transition-colors duration-200 hover:text-sap">Partner Channel</button>
+      <button type="button" data-crm-scenario="analytics" data-glide-btn data-active="false" data-squash="x" class="shrink-0 relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 transition-colors duration-200 hover:text-sap">Analytics &amp; KPIs</button>
+      <button type="button" data-crm-scenario="governance" data-glide-btn data-active="false" data-squash="x" class="shrink-0 relative z-10 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 transition-colors duration-200 hover:text-sap">Data Governance</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <section id="crm-global-kpis"></section>
+    <section id="crm-scenario-header"></section>
+    <section id="crm-workspace" class="scroll-mt-32"></section>
+    <div id="crm-metrics-note" class="text-center text-[11px] text-slate-400 font-mono"></div>
+  </main>
+
+  <footer class="bg-navy text-slate-400 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div>© 2026 <strong class="text-white">Ajay Chakraborty</strong> — ERP &amp; CRM Solutions Specialist (SAP)</div>
+      <div class="flex items-center gap-5">
+        <a href="../index.html" class="hover:text-white transition-colors">Portfolio</a>
+        <a href="../index.html#initiatives" class="hover:text-white transition-colors">Initiatives</a>
+        <a href="../about.html#contact" class="hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="crm-detail-panel" class="hidden"></div>
+
+  <script src="../js/motion.js?v=1"></script>
+  <script src="js/crm-data.js?v=1"></script>
+  <script src="js/crm-app.js?v=1"></script>
+</body>
+</html>
